@@ -20,7 +20,7 @@ conversa aberta
 
 A [IntraCode](#factory) transforma cada um desses incidentes em um requisito verificável. Ela coordena o trabalho sem depender de conversa ativa. Ela reserva capacidade antes de iniciar processos. Ela preserva a entrega antes de remover recursos. Ela separa recomendação de autorização. Ela registra evidências vinculadas ao commit e à base exatos.
 
-Este Learn ensina os conceitos em blocos do ciclo de um [Run](#run). Comece por esta página para entender o ciclo inteiro. Depois avance para capacidade, contexto, entrega, decisões, custo e manutenção.
+Este Learn ensina os conceitos em blocos do ciclo de um [Run](#run). Comece por esta página para entender o ciclo inteiro. Depois avance para capacidade, contexto, entrega, evidência visual, decisões, custo, manutenção e retenção. O [Cofre](vault.md), o [QA por intenção](qa.md) e a [conversa com a IntraCode](dispatcher.md) partem desses blocos.
 
 ## <a id="factory"></a>IntraCode
 
@@ -41,7 +41,7 @@ O [PRD](../../PRD.md) descreve o produto completo. O [GLOSSARY](../../GLOSSARY.m
 
 Sem um tipo de trabalho, cada pedido vira um caso único. As regras de admissão, execução e aceite divergem entre pedidos parecidos. Uma **Task** é o tipo de trabalho repetível, como implementar ou revisar uma mudança.
 
-A IntraCode cataloga nove tipos de Task. Cada tipo tem gatilho, resultado esperado e próximo passo próprios. O tipo de Task orienta o mínimo de autonomia, as verificações exigidas e a seleção de modelo e esforço. A API pública representa o tipo com [`TaskKind`](../reference/core/types.md#TaskKind).
+A IntraCode cataloga dez tipos de Task. Cada tipo tem gatilho, resultado esperado e próximo passo próprios. O tipo de Task orienta o mínimo de autonomia, as verificações exigidas e a seleção de modelo e esforço. A API pública representa o tipo com [`TaskKind`](../reference/core/types.md#TaskKind).
 
 ```text
 explore               → diagnóstico, fontes e incertezas

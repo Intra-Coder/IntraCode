@@ -63,6 +63,11 @@ Exports públicos de `@software-factory/store`:
 - [GitHub](github.md) — `@software-factory/github`
 - [Cliente de acesso](access.md) — `@software-factory/access`
 - [Exemplo](example.md) — `@software-factory/example`
-- [Orchestrator](orchestrator.md) — `@software-factory/orchestrator`
+- [Navegador do Run](browse.md) — `@software-factory/browse`
+- [Catálogo de integrações](integrations.md) — `@software-factory/integrations`
+- [Cifra do Cofre](vault.md) — `@software-factory/vault`
+- [Servidor de ferramentas MCP](tool-server.md) — `@software-factory/tool-server`
+- [Orchestrator](orchestrator.md) — `@software-factory/orchestrator` e rotas da API HTTP
+- [Ferramentas MCP](mcp.md) — ferramentas da Superfície MCP
 - [CLI](cli.md) — comandos da linha de comando
-- [Ambiente e configuração](environment.md) — variáveis de ambiente `FACTORY_*`
+- [Ambiente e configuração](environment.md) — variáveis de ambiente

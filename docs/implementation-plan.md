@@ -75,7 +75,7 @@ verificável e limpeza segura.
 - [x] Cópia do contexto no Runner fora da worktree e retomada/reconciliação a partir do contexto
   persistido.
 
-## Próxima etapa — restante de 0.1.1, ainda sobre o projeto consumidor
+## Restante de 0.1.1, ainda sobre o projeto consumidor
 
 Resultado utilizável: a IntraCode deixa de acumular recursos que ela própria criou e preserva contexto
 suficiente para retomada sem reconstruir conversa.
@@ -133,7 +133,7 @@ Critério de encerramento:
 - um Run interrompido no meio é reconciliado sem perder trabalho não persistido;
 - o dashboard mostra estágio de capacidade e Runs recentes.
 
-## 0.2 — operação distribuída (em andamento)
+## 0.2 — operação distribuída (concluído)
 
 - [x] Seleção determinística de Runner e admissão com Reservas de capacidade: filtros de Task,
   política, perfil, heartbeat e reconciliação; fórmula com consumo atual, Reservas pendentes,
@@ -309,7 +309,7 @@ Critério de encerramento:
   contrato MCP e evolução de autenticação
   ([ADR 0062](adr/0062-mcp-operacoes-paridade-e-evolucao-de-autenticacao.md)).
 
-## 0.3 — classificação, Modelos de decisão, fallback e missões (em andamento)
+## 0.3 — classificação, Modelos de decisão, fallback e missões (concluído)
 
 - [x] Contrato de Modelo de decisão no domínio compartilhado: entrada sanitizada com fatos
   permitidos de Ticket/Run/projeto (sem segredos, credenciais nem conversa completa), pergunta
@@ -450,7 +450,7 @@ Critério de encerramento:
   real e efeito em Fallback/orçamento (#51,
   [ADR 0046](adr/0046-historico-de-estimativas-recalibradas-em-selecao-orcamento-api-cli.md)).
 
-## 0.5 — aprendizado histórico, custos e automanutenção (em andamento)
+## 0.5 — aprendizado histórico, custos e automanutenção (concluído)
 
 - [x] Métricas determinísticas e versionadas de entrega e fluxo (`delivery-flow` v1):
   entregas aceitas, tempo até integração, aprovação na primeira revisão, Runs por entrega e
@@ -528,7 +528,7 @@ Critério de encerramento:
   `retro.proposal-decided` ficam sem segredos nem raciocínio privado
   ([ADR 0065](adr/0065-decisao-humana-sobre-proposta-retro.md), #56).
 
-## 0.5 — automanutenção (em andamento)
+## 0.5 — automanutenção (concluído)
 
 - [x] Política de automanutenção (#53): identificação de mudanças na própria
   IntraCode pelo projeto consumidor e `policy.selfMaintenance` independentemente
@@ -548,7 +548,7 @@ Critério de encerramento:
   recursiva rejeitada e ausência de novo Run
   ([ADR 0064](adr/0064-proibicao-trigger-recursivo-automanutencao.md)).
 
-## 0.4 — evidências visuais originais (em andamento)
+## 0.4 — evidências visuais originais (concluído)
 
 - [x] Contrato de evidência visual original com formato, dimensões reais, checksum SHA-256,
   vínculo base/commit, recusa de derivado/miniatura e armazenamento binário no PostgreSQL
@@ -585,16 +585,47 @@ Critério de encerramento:
   Implement → desvio visual → Rework → novas capturas → nova revisão/aceite (#96,
   [ADR 0076](adr/0076-rework-visual-novas-capturas-e-nova-revisao.md)).
 
-## Versões seguintes
+## Depois da 0.5 (concluído)
 
-- **0.2 — operação distribuída:** GitHub Issues/PRs, múltiplos Runners, seleção por capacidade,
-  lease com confirmação e expiração, recuperação distribuída e revisão independente.
-- **0.3 — seleção adaptativa:** Jev, OpenAI Decisions e Gemini Decisions em modo observação,
-  classificação multidimensional, orçamento, cotas compartilhadas e fallback entre provedores.
-- **0.4 — evidências e autonomia nível 2:** capturas originais, comparação visual, validação de
-  composição, central de decisões e preparação para integração em `dev`. Integrar exige nível 3.
-- **0.5 — automanutenção:** custo por entrega aceita, retrospectivas, ratchets e evolução da própria
-  IntraCode com revisão humana.
+Entregas de dezembro de 2026. A evidência de cada cenário está em
+[Cenários A–P](operations/2026-12-23-cenarios-a-p.md); o que ainda depende de máquinas, contas ou
+modelos reais está no fim daquela página.
+
+Fundação e operação:
+
+- [x] Prova de base limpa antes da primeira escrita ([ADR 0078](adr/0078-prova-de-base-limpa.md));
+- [x] Orchestrator, store e piloto divididos em módulos por domínio ([ADR 0079](adr/0079-modulos-por-dominio.md));
+- [x] Acesso autenticado por token ou Tailscale Serve, com exposição só pela Tailnet ([ADR 0080](adr/0080-acesso-autenticado-pela-tailnet.md));
+- [x] Harness e verificação em Sandbox descartável ([ADR 0088](adr/0088-sandbox-por-comando.md));
+- [x] Releases instaladas à parte do checkout, com rollback, e limites da automanutenção ([ADR 0093](adr/0093-releases-instaladas-e-automanutencao.md));
+
+Planejamento e execução:
+
+- [x] Dependências entre recortes, Issues e Runs aplicadas na fila ([ADR 0081](adr/0081-grafo-de-trabalho-na-fila.md));
+- [x] Perfis de agente e contexto em camadas com orçamento ([ADR 0082](adr/0082-perfis-de-agente-e-orcamento-de-contexto.md));
+- [x] Cancelar, redirecionar e pedir correção como Operações ([ADR 0083](adr/0083-controle-de-run-por-operacao.md));
+- [x] Painel web em `apps/web` ([ADR 0084](adr/0084-painel-web.md));
+- [x] Spec construída em conversa, publicada e despachada por versão ([ADR 0085](adr/0085-spec-por-conversa.md));
+- [x] Navegador do Run limitado às origens do projeto ([ADR 0089](adr/0089-navegador-com-escopo.md));
+- [x] Skills do projeto, versionadas e lidas da base revisada ([ADR 0091](adr/0091-skills-do-projeto.md));
+
+Custo e melhoria:
+
+- [x] Origem de cada valor de custo, catálogo de preços e rateio de assinaturas ([ADR 0086](adr/0086-modelo-de-custo.md));
+- [x] Seleção de modelo pelo custo da Entrega aceita ([ADR 0087](adr/0087-selecao-por-custo-de-entrega.md));
+- [x] Otimização de CI como experimento medido ([ADR 0090](adr/0090-experimento-de-ci.md));
+- [x] Retro a partir da causa que se repete ([ADR 0092](adr/0092-retro-pela-causa-repetida.md));
+
+Segredos, QA e conversa:
+
+- [x] Cofre selado, com Broker em processo separado ([ADR 0094](adr/0094-cofre-e-broker.md));
+- [x] Catálogo de integrações pela API oficial, com ações fechadas ([ADR 0098](adr/0098-catalogo-de-integracoes.md));
+- [x] Variáveis do projeto, contas de teste e configurações pelo painel ([ADR 0099](adr/0099-variaveis-do-projeto-e-configuracoes.md));
+- [x] QA por intenção, com veredito do sistema ([ADR 0095](adr/0095-qa-por-intencao.md));
+- [x] Despachante que responde e propõe Operações ([ADR 0096](adr/0096-despachante.md));
+- [x] Lista das escolhas que os agentes fizeram sem esperar ([ADR 0097](adr/0097-escolhas-dos-agentes.md)).
+
+O nome IntraCode veio no [ADR 0100](adr/0100-nome-intracode.md).
 
 ## Critério de encerramento do corte atual
 

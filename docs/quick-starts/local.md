@@ -14,7 +14,7 @@ Pré-requisitos:
 - Um repositório consumidor com a branch base `dev` publicada em `origin`. Confirme com `git rev-parse refs/remotes/origin/dev` no consumidor.
 - As portas `4310` e `4311` livres.
 
-O [Orchestrator](../learn/overview.md#orchestrator) persiste [Runs](../learn/overview.md#run) no PostgreSQL. O [Runner](../learn/overview.md#runner) executa cada [Task](../learn/overview.md#task) no [Harness](../learn/overview.md#harness) OpenCode. A API em loopback e a [Superfície MCP](../learn/delivery.md#superficie-mcp) não autenticam usuários locais. As duas recusam endereços fora do loopback. Use um host e um projeto confiáveis ([ADR 0062](../adr/0062-mcp-operacoes-paridade-e-evolucao-de-autenticacao.md)).
+O [Orchestrator](../learn/overview.md#orchestrator) persiste [Runs](../learn/overview.md#run) no PostgreSQL. O [Runner](../learn/overview.md#runner) executa cada [Task](../learn/overview.md#task) no [Harness](../learn/overview.md#harness) OpenCode. Neste caminho tudo fica em loopback e sem autenticação: use um host e um projeto confiáveis. Para acessar de outra máquina, veja [expor na Tailnet](../guides/expor-na-tailnet.md).
 
 ## 1. Instale dependências e crie o banco
 

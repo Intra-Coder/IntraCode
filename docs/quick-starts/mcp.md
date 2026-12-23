@@ -9,7 +9,7 @@ Ao final desta página, você conversa com o [Orchestrator](../learn/overview.md
 - Projeto cadastrado (`bun run sf -- project add ...` do [quick start local](local.md)) para chamar ferramentas que criam [Runs](../learn/overview.md#run).
 - Para executar o Run criado por `create_trigger`, suba o Runner e o OpenCode 2 do [quick start local](local.md).
 
-`bun run mcp` sobe a [Superfície MCP](../learn/delivery.md#superficie-mcp) em stdio. Cada linha da entrada é uma mensagem JSON-RPC 2.0. Cada linha da saída é uma resposta. Notificações sem `id` não geram linha. O servidor usa `FACTORY_ORCHESTRATOR_URL` (padrão `http://127.0.0.1:4310`) e só aceita URLs de loopback (`127.0.0.1`, `localhost`, `::1`) sem credenciais na URL. Não há autenticação de usuário local nesta fatia. Use um host confiável ([ADR 0062](../adr/0062-mcp-operacoes-paridade-e-evolucao-de-autenticacao.md)).
+`bun run mcp` sobe a [Superfície MCP](../learn/delivery.md#superficie-mcp) em stdio. Cada linha da entrada é uma mensagem JSON-RPC 2.0. Cada linha da saída é uma resposta. Notificações sem `id` não geram linha. O servidor usa `FACTORY_ORCHESTRATOR_URL` (padrão `http://127.0.0.1:4310`) e recusa credenciais na URL. Em loopback não há autenticação: use um host confiável. Para outra máquina, veja [expor na Tailnet](../guides/expor-na-tailnet.md).
 
 As ferramentas de operação têm paridade com a [Operação estruturada](../learn/delivery.md#operacao-estruturada). Cada ferramenta de operação vai para `POST /api/operations` com `actor.surface = "mcp"`. As mesmas regras de política, confirmação, [Autonomia](../learn/delivery.md#autonomia) e auditoria valem para MCP, API e CLI. `natural_language_command` usa `POST /api/commands` e a camada de [Comando em linguagem natural](../learn/delivery.md#comando-em-linguagem-natural). As leituras usam `GET /api/decisions-center` ([Central de decisões](../learn/delivery.md#central-de-decisoes)) e `GET /api/operations` (trilha de operações).
 
@@ -79,28 +79,7 @@ Envie:
 }
 ```
 
-Os nomes em `result.tools[].name` são:
-
-```text
-create_trigger
-respond_to_blocked
-approve_decision
-reject_decision
-retry_blocked_run
-cancel_operation
-pause_implementations
-resume_implementations
-authorize_integration
-authorize_publication
-promote_dev_to_main
-decide_retro_proposal
-natural_language_command
-get_decisions_center
-list_operations
-get_operation
-```
-
-Cada ferramenta de operação recebe `projectId`, `actor`, `input`, `branch`, `changeNature`, `confirmation` e `recommendation` conforme o catálogo.
+`result.tools` traz uma ferramenta por Operação estruturada, uma para comandos em linguagem natural e três leituras. A lista completa, com campos e confirmação, está em [Ferramentas MCP](../reference/mcp.md).
 
 ## 5. Chame uma ferramenta
 

@@ -150,7 +150,7 @@ A Agregação de uso é exposta em API, CLI e painel. Ela alimenta o [Custo por 
 
 ## <a id="origem-do-custo"></a>Origem do custo
 
-O Harness informa `0` tanto para um modelo gratuito quanto para um pago por assinatura ou sem preço conhecido. Por isso cada tentativa mostra a origem do valor:
+O Harness informa `0` tanto para um modelo gratuito quanto para um pago por assinatura ou sem preço conhecido. Por isso o **Modelo de custo** dá a cada tentativa uma única origem de valor:
 
 - **Real:** o Harness informou uma cobrança.
 - **Estimado:** tokens multiplicados pelo preço vigente no catálogo.

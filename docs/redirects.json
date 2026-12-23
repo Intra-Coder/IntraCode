@@ -11,9 +11,22 @@
     "README.md#subir-localmente": "docs/quick-starts/local.md#subir-localmente",
     "docs/adr/0099-variaveis-do-projeto-e-configuracoes.md#configurações-da-factory": "docs/adr/0099-variaveis-do-projeto-e-configuracoes.md#configurações-da-intracode",
     "docs/adr/0099-variaveis-do-projeto-e-configuracoes.md#variáveis-do-projeto-contas-de-teste-e-configurações-da-factory": "docs/adr/0099-variaveis-do-projeto-e-configuracoes.md#variáveis-do-projeto-contas-de-teste-e-configurações-da-intracode",
+    "docs/architecture.md#componentes-planejados": "docs/architecture.md#componentes",
+    "docs/architecture.md#fluxo-alvo-de-uma-missão-com-código": "docs/architecture.md#fluxo-de-uma-missão-com-código",
+    "docs/architecture.md#piloto-instalado": "docs/architecture.md#componentes",
+    "docs/architecture.md#requisitos-de-segurança-da-arquitetura-alvo": "docs/architecture.md#requisitos-de-segurança",
     "docs/guides/instalar-e-atualizar.md#usar-a-factory-no-próprio-repositório": "docs/guides/instalar-e-atualizar.md#usar-a-intracode-no-próprio-repositório",
     "docs/guides/preencher-variaveis-e-configuracoes.md#4-ajuste-a-factory": "docs/guides/preencher-variaveis-e-configuracoes.md#4-ajuste-a-intracode",
+    "docs/implementation-plan.md#02--operação-distribuída-em-andamento": "docs/implementation-plan.md#02--operação-distribuída-concluído",
+    "docs/implementation-plan.md#03--classificação-modelos-de-decisão-fallback-e-missões-em-andamento": "docs/implementation-plan.md#03--classificação-modelos-de-decisão-fallback-e-missões-concluído",
+    "docs/implementation-plan.md#04--evidências-visuais-originais-em-andamento": "docs/implementation-plan.md#04--evidências-visuais-originais-concluído",
+    "docs/implementation-plan.md#05--aprendizado-histórico-custos-e-automanutenção-em-andamento": "docs/implementation-plan.md#05--aprendizado-histórico-custos-e-automanutenção-concluído",
+    "docs/implementation-plan.md#05--automanutenção-em-andamento": "docs/implementation-plan.md#05--automanutenção-concluído",
+    "docs/implementation-plan.md#próxima-etapa--restante-de-011-ainda-sobre-o-projeto-consumidor": "docs/implementation-plan.md#restante-de-011-ainda-sobre-o-projeto-consumidor",
+    "docs/implementation-plan.md#versões-seguintes": "docs/implementation-plan.md#depois-da-05-concluído",
     "docs/learn/dispatcher.md#conversar-com-a-factory": "docs/learn/dispatcher.md#conversar-com-a-intracode",
-    "docs/learn/overview.md#software-factory": "docs/learn/overview.md#intracode"
+    "docs/learn/overview.md#software-factory": "docs/learn/overview.md#intracode",
+    "docs/reference/orchestrator.md#rotas-http-de-evidência-visual-referências-e-retenção": "docs/reference/orchestrator.md#evidência-visual-referências-e-retenção",
+    "docs/reference/orchestrator.md#rotas-http-do-painel": "docs/reference/orchestrator.md#painel"
   }
 }

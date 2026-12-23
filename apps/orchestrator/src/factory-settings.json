@@ -287,22 +287,37 @@
   "FACTORY_ORCHESTRATOR_URL": {
     "default": "http://127.0.0.1:4310",
     "example": "http://127.0.0.1:4310",
-    "description": "URL base do Orchestrator usada pela CLI, pelo Runner, pela Superfície MCP e pelos links de inspeção gerados pelo próprio Orchestrator. A API e o MCP não autenticam usuários locais; o MCP recusa URL fora do loopback. Mantenha o endereço em loopback e use host e projeto confiáveis."
+    "description": "URL base do Orchestrator usada pela CLI, pelo Runner, pela Superfície MCP e pelos links de inspeção gerados pelo próprio Orchestrator. Fora do loopback, Runner, CLI e MCP exigem um token; fora da Tailnet, também HTTPS. Credenciais na URL são recusadas."
   },
   "FACTORY_PILOT_LOCK_PORT": {
     "default": "FACTORY_PILOT_PORT + 1",
     "example": "14311",
     "description": "Primeira porta de trava dos Runners do piloto; cada grupo soma 200. Usada apenas por apps/runner/src/pilot.ts; não é configuração de produção. Lida no ambiente montado pelo piloto."
   },
+  "FACTORY_PILOT_LOG_DIR": {
+    "default": "sf-pilot-logs-PID no diretório temporário do sistema",
+    "example": "/tmp/piloto-logs",
+    "description": "Pasta onde o piloto grava um log por grupo. Não é configuração de produção."
+  },
   "FACTORY_PILOT_MAILPIT": {
     "default": null,
     "example": "/usr/local/bin/mailpit",
     "description": "Binário do Mailpit para o grupo opcional vault do piloto."
   },
+  "FACTORY_PILOT_PG_HOST": {
+    "default": "/tmp",
+    "example": "127.0.0.1",
+    "description": "Socket ou endereço do PostgreSQL usado pelo piloto. Aceita só /tmp e 127.0.0.1. Não é configuração de produção."
+  },
   "FACTORY_PILOT_PORT": {
     "default": "14310",
     "example": "14310",
     "description": "Primeira porta loopback do Orchestrator do piloto; cada grupo soma 200. Usada apenas por apps/runner/src/pilot.ts; não é configuração de produção. Lida no ambiente montado pelo piloto."
+  },
+  "FACTORY_PILOT_SANDBOX_BASE": {
+    "default": "alpine/git",
+    "example": "alpine/git",
+    "description": "Imagem de base da Sandbox construída pelo grupo sandbox do piloto. Não é configuração de produção."
   },
   "FACTORY_POLL_MS": {
     "default": "2000",
@@ -519,9 +534,19 @@
     "example": "/.../runs/RUN_ID/visual-evidence",
     "description": "Diretório autorizado, fora da worktree, onde o Harness grava as imagens e o manifesto de capturas. Não é configuração do operador."
   },
+  "FACTORY_WEB_DIR": {
+    "default": "build de apps/web do checkout ou da release",
+    "example": "/srv/intracode/web",
+    "description": "Pasta do painel compilado que o Orchestrator serve. Usada pelos testes de navegador; uma instalação normal não a define."
+  },
   "FACTORY_WORKSPACE_ROOT": {
     "default": "~/.software-factory/runtime",
     "example": "/caminho/absoluto/para/software-factory-runtime",
     "description": "Raiz de runtime do Runner, fora do checkout principal do projeto, onde ficam runs, worktrees, cópias de contexto e recuperação. O Runner cria o diretório ao iniciar; lido pelo Runner."
+  },
+  "PORT": {
+    "default": "4310",
+    "example": "4310",
+    "description": "Porta de escuta do Orchestrator. Ao mudá-la, ajuste FACTORY_ORCHESTRATOR_URL no Runner, na CLI e no MCP."
   }
 }

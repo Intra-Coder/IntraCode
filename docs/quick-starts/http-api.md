@@ -8,7 +8,7 @@ Ao final desta página, você cria um [Run](../learn/overview.md#run) por HTTP e
 - `bun install` e `createdb software_factory` no diretório do repositório.
 - Para executar um Run até o fim, suba também o Runner e o OpenCode 2 do [quick start local](local.md).
 
-O [Orchestrator](../learn/overview.md#orchestrator) escuta em `127.0.0.1:4310` por padrão (`PORT`). Por padrão, a API aceita apenas hosts de loopback (`127.0.0.1`, `localhost`, `::1`). Todo `POST` exige `Content-Type: application/json` e nenhum cabeçalho `Origin`. Em loopback não há autenticação; para outras máquinas, veja [expor na Tailnet](../guides/expor-na-tailnet.md). Criar um Run por `POST /api/runs` passa pela mesma camada de [Operação estruturada](../learn/delivery.md#operacao-estruturada) da CLI.
+O [Orchestrator](../learn/overview.md#orchestrator) escuta em `127.0.0.1:4310` por padrão (`PORT`). Em loopback não há autenticação; para outras máquinas, veja [expor na Tailnet](../guides/expor-na-tailnet.md). Todo `POST` exige `Content-Type: application/json`; as outras regras estão em [Regras das requisições](../reference/orchestrator.md#regras-das-requisições). Criar um Run por `POST /api/runs` passa pela mesma camada de [Operação estruturada](../learn/delivery.md#operacao-estruturada) da CLI.
 
 ## 1. Suba o Orchestrator e verifique a saúde
 
@@ -112,7 +112,7 @@ console.log(response.status, await response.json());
 await store.close();
 ```
 
-Salve o exemplo em `apps/orchestrator/http-api-example.ts`, no workspace que declara a dependência do pacote de persistência. Rode `bun run apps/orchestrator/http-api-example.ts` a partir da raiz. O exemplo não configura [Modelo de decisão](../learn/overview.md#modelo-de-decisao). O handler também recusa hosts fora do loopback.
+Salve o exemplo em `apps/orchestrator/http-api-example.ts`, no workspace que declara a dependência do pacote de persistência. Rode `bun run apps/orchestrator/http-api-example.ts` a partir da raiz. O exemplo não configura [Modelo de decisão](../learn/overview.md#modelo-de-decisao). O handler aplica as mesmas regras de acesso do serviço.
 
 ## Rotas usadas
 
@@ -125,7 +125,7 @@ Salve o exemplo em `apps/orchestrator/http-api-example.ts`, no workspace que dec
 | `GET` | `/api/runs/:id` | Retorna o detalhe do Run. |
 | `GET` | `/api/runs/:id/context` | Retorna o Contexto do Run. |
 
-As rotas são servidas por [`createOrchestratorFetch`](../reference/orchestrator.md#createOrchestratorFetch). A referência da função está em [orchestrator](../reference/orchestrator.md).
+As rotas são servidas por [`createOrchestratorFetch`](../reference/orchestrator.md#createOrchestratorFetch). Todas as rotas estão em [API HTTP do Orchestrator](../reference/orchestrator.md#rotas-http).
 
 ## Resultado completo
 

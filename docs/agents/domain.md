@@ -15,7 +15,8 @@ Este repositório usa um único contexto de domínio; não há `GLOSSARY-MAP.md`
 /
 ├── GLOSSARY.md
 ├── docs/adr/
-└── src/
+├── apps/
+└── packages/
 ```
 
 ## Vocabulário

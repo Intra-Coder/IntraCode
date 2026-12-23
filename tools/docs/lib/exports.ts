@@ -13,6 +13,17 @@ export const WORKSPACE_PACKAGES: WorkspacePackage[] = [
   { name: "@software-factory/decisions", entry: "packages/decisions/index.ts" },
   { name: "@software-factory/github", entry: "packages/github/index.ts" },
   { name: "@software-factory/example", entry: "packages/example/index.ts" },
+  { name: "@software-factory/browse", entry: "packages/browse/index.ts" },
+  {
+    name: "@software-factory/integrations",
+    entry: "packages/integrations/index.ts",
+  },
+  {
+    name: "@software-factory/tool-server",
+    entry: "packages/tool-server/index.ts",
+  },
+  { name: "@software-factory/vault", entry: "packages/vault/index.ts" },
+  { name: "@software-factory/vault/seal", entry: "packages/vault/seal.ts" },
   {
     name: "@software-factory/orchestrator",
     entry: "apps/orchestrator/src/index.ts",
