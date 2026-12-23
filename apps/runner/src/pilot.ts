@@ -1,6 +1,6 @@
 /**
- * Runs the pilot's groups, one per CPU at a time, each with its own ports,
- * database and directories, and prints the log of every group that failed.
+ * Runs the pilot's groups, one per two CPUs at a time, each with its own
+ * ports, database and directories, and prints the log of every group that failed.
  *
  *   bun apps/runner/src/pilot.ts [GROUP...]    default: every group but `sandbox`, `browse`, `vault`, `qa` and `dispatcher`
  */
@@ -61,11 +61,14 @@ const runGroup = async (group: (typeof groups)[number]) => {
   return exitCode === 0;
 };
 
-// Every group runs a whole Orchestrator and Runner against real time limits,
-// so more groups than CPUs starve each other until those limits expire.
+// Every group runs a whole Orchestrator, Runner and database load against real
+// time limits of a few seconds. Two groups fit in two CPUs, but four groups in
+// four virtual CPUs starved each other until a healthy reservation expired.
+const cpus = availableParallelism();
+const atOnce = Math.min(cpus, Math.max(2, Math.floor(cpus / 2)));
 const results: boolean[] = [];
 await Promise.all(
-  Array.from({ length: availableParallelism() }, async () => {
+  Array.from({ length: atOnce }, async () => {
     for (let group = queue.shift(); group; group = queue.shift())
       results.push(await runGroup(group));
   }),
