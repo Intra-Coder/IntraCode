@@ -696,7 +696,7 @@ padrão: http://127.0.0.1:4310
 exemplo: http://127.0.0.1:4310
 ```
 
-URL base do Orchestrator usada pela CLI, pelo Runner, pela Superfície MCP e pelos links de inspeção gerados pelo próprio Orchestrator. A API e o MCP não autenticam usuários locais; o MCP recusa URL fora do loopback. Mantenha o endereço em loopback e use host e projeto confiáveis.
+URL base do Orchestrator usada pela CLI, pelo Runner, pela Superfície MCP e pelos links de inspeção gerados pelo próprio Orchestrator. Fora do loopback, Runner, CLI e MCP exigem um token; fora da Tailnet, também HTTPS. Credenciais na URL são recusadas.
 
 **Learn:** [Orchestrator](../learn/overview.md#orchestrator)
 
@@ -712,6 +712,18 @@ Primeira porta de trava dos Runners do piloto; cada grupo soma 200. Usada apenas
 
 **Learn:** [Runner](../learn/overview.md#runner)
 
+## <a id="FACTORY_PILOT_LOG_DIR"></a>FACTORY_PILOT_LOG_DIR
+
+```text
+FACTORY_PILOT_LOG_DIR
+padrão: sf-pilot-logs-PID no diretório temporário do sistema
+exemplo: /tmp/piloto-logs
+```
+
+Pasta onde o piloto grava um log por grupo. Não é configuração de produção.
+
+**Learn:** [Runner](../learn/overview.md#runner)
+
 ## <a id="FACTORY_PILOT_MAILPIT"></a>FACTORY_PILOT_MAILPIT
 
 ```text
@@ -724,6 +736,18 @@ Binário do Mailpit para o grupo opcional `vault` do piloto.
 
 **Learn:** [Cofre](../learn/vault.md#cofre)
 
+## <a id="FACTORY_PILOT_PG_HOST"></a>FACTORY_PILOT_PG_HOST
+
+```text
+FACTORY_PILOT_PG_HOST
+padrão: /tmp
+exemplo: 127.0.0.1
+```
+
+Socket ou endereço do PostgreSQL usado pelo piloto. Aceita só `/tmp` e `127.0.0.1`. Não é configuração de produção.
+
+**Learn:** [Orchestrator](../learn/overview.md#orchestrator)
+
 ## <a id="FACTORY_PILOT_PORT"></a>FACTORY_PILOT_PORT
 
 ```text
@@ -735,6 +759,18 @@ exemplo: 14310
 Primeira porta loopback do Orchestrator do piloto; cada grupo soma 200. Usada apenas por apps/runner/src/pilot.ts; não é configuração de produção. Lida no ambiente montado pelo piloto.
 
 **Learn:** [Orchestrator](../learn/overview.md#orchestrator)
+
+## <a id="FACTORY_PILOT_SANDBOX_BASE"></a>FACTORY_PILOT_SANDBOX_BASE
+
+```text
+FACTORY_PILOT_SANDBOX_BASE
+padrão: alpine/git
+exemplo: alpine/git
+```
+
+Imagem de base da Sandbox construída pelo grupo `sandbox` do piloto. Não é configuração de produção.
+
+**Learn:** [Sandbox](../learn/capacity.md#sandbox)
 
 ## <a id="FACTORY_POLL_MS"></a>FACTORY_POLL_MS
 
@@ -1252,6 +1288,18 @@ Diretório autorizado, fora da worktree, onde o Harness grava as imagens e o man
 
 **Learn:** [Contrato de captura](../learn/visual-evidence.md#contrato-de-captura)
 
+## <a id="FACTORY_WEB_DIR"></a>FACTORY_WEB_DIR
+
+```text
+FACTORY_WEB_DIR
+padrão: build de apps/web do checkout ou da release
+exemplo: /srv/intracode/web
+```
+
+Pasta do painel compilado que o Orchestrator serve. Usada pelos testes de navegador; uma instalação normal não a define.
+
+**Learn:** [Orchestrator](../learn/overview.md#orchestrator)
+
 ## <a id="FACTORY_WORKSPACE_ROOT"></a>FACTORY_WORKSPACE_ROOT
 
 ```text
@@ -1263,3 +1311,15 @@ exemplo: /caminho/absoluto/para/software-factory-runtime
 Raiz de runtime do Runner, fora do checkout principal do projeto, onde ficam runs, worktrees, cópias de contexto e recuperação. O Runner cria o diretório ao iniciar; lido pelo Runner.
 
 **Learn:** [Runner](../learn/overview.md#runner)
+
+## <a id="PORT"></a>PORT
+
+```text
+PORT
+padrão: 4310
+exemplo: 4310
+```
+
+Porta de escuta do Orchestrator. Ao mudá-la, ajuste [`FACTORY_ORCHESTRATOR_URL`](#FACTORY_ORCHESTRATOR_URL) no Runner, na CLI e no MCP.
+
+**Learn:** [Orchestrator](../learn/overview.md#orchestrator)

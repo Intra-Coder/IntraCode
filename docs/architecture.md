@@ -1,49 +1,60 @@
 # Arquitetura
 
-## Piloto instalado
+## Componentes
 
-CLI → Orchestrator HTTP local → PostgreSQL. Um Runner consulta a fila, mede o host e executa
-uma Task por vez. O [ADR 0005](adr/0005-piloto-seguro.md) define autorização, recuperação e
-descarte. O [plano](implementation-plan.md) separa entregas verificadas da arquitetura-alvo.
+A CLI, o painel e os clientes MCP falam com o Orchestrator por HTTP, e ele guarda o estado no
+PostgreSQL. Cada Runner consulta a fila, mede o host e executa um Run por vez. O
+[ADR 0005](adr/0005-piloto-seguro.md) define autorização, recuperação e descarte. O
+[plano](implementation-plan.md) lista o que foi entregue em cada etapa.
 
-## Componentes planejados
+```text
+   Painel | CLI | MCP                  GitHub Issues/PRs
+          |                                    |
++---------v------------------------------------v----------------+
+|                         Orchestrator                          |
+|  API HTTP | política de admissão | fila | operações | eventos |
++---------+--------------------+-------------------+------------+
+          |                    |                   |
+          |              PostgreSQL        Broker do Cofre
+          |                                (outro processo)
++---------v-----------------------------------------------------+
+|              Runners: pessoal, dedicado, temporário           |
+|  métricas | inventário | Harness | verificação | limpeza      |
++---------+-----------------------------------------------------+
+          |
++---------v-----------------------------------------------------+
+|              Worktrees isoladas e artefatos                   |
+|  Sandbox / banco próprio / cache / processo com id do Run     |
++---------------------------------------------------------------+
+```
+
+| Diretório | Responsabilidade |
+| --- | --- |
+| `apps/orchestrator` | API HTTP, admissão, operações, consulta ao GitHub e painel compilado |
+| `apps/runner` | Execução dos Runs, medição do host, recuperação e limpeza |
+| `apps/cli`, `apps/web`, `apps/mcp` | Superfícies: linha de comando, painel e MCP |
+| `apps/vault` | Broker do Cofre |
+| `apps/browse`, `apps/integrations` | Ferramentas que o Harness recebe por MCP: navegador e integrações |
+| `packages/core` | Regras de domínio, sem E/S |
+| `packages/store` | Persistência no PostgreSQL |
+| `packages/decisions`, `packages/github` | Adaptadores de Modelo de decisão e do GitHub |
+| `packages/browse`, `packages/integrations`, `packages/vault` | Navegador, catálogo de serviços e cifra do Cofre |
+| `packages/access`, `packages/tool-server` | Cliente autenticado e protocolo MCP comum |
+
+Dentro do Orchestrator, do store e do piloto, cada domínio tem seu módulo: uma rota nova entra no
+arquivo do domínio em `apps/orchestrator/src/routes`
+([ADR 0079](adr/0079-modulos-por-dominio.md)).
 
 A entrada de Issues do GitHub vive na borda do Orchestrator atrás de um contrato de adapter
 substituível por fixture (`@software-factory/github`), com polling e identidade estável de Trigger
-registrados no [ADR 0022](adr/0022-triggers-github.md). A Task Decompose persiste recortes
+([ADR 0022](adr/0022-triggers-github.md)). A Task Decompose persiste recortes
 verificáveis e, conforme a política do projeto, os publica como comentário estruturado ou
 sub-Issues vinculadas ao Issue e aos Runs Implement ([ADR 0023](adr/0023-decomposicao-recortes.md)).
 Runs bloqueados vinculados a Issue comentam motivo e link de inspeção, e respostas humanas
 (comentário no Issue ou API/CLI) criam novo Trigger e novo Run com linhagem explícita
 ([ADR 0024](adr/0024-bloqueio-resposta-humana.md)).
 
-```text
-                     +----------------------+
-                     |  GitHub Issues/PRs   |
-                     +----------+-----------+
-                                |
-+-------------------------------v-------------------------------+
-|                         Orchestrator                          |
-|  API HTTP | política de admissão | fila | auditoria | CLI    |
-|  PostgreSQL: project, runner, run, lease, event, artifact,    |
-|  trigger, reserva de recurso compartilhado                   |
-+-------+----------------------+----------------------+-------+
-        |                      |                      |
--------v-------+      +-------v-------+      +-------v-------+
-| Runner local  |      | Runner remoto |      | Runner nuvem  |
-| métricas      |      | métricas      |      | capacidades   |
-| inventário    |      | inventário    |      | declaradas    |
-| OpenCode      |      | OpenCode      |      | OpenCode      |
-| limpeza       |      | limpeza       |      | limpeza       |
-+-------+-------+      +-------+-------+      +-------+-------+
-        |                      |                      |
-+-------v----------------------v----------------------v-------+
-|              Worktrees isoladas e artefatos                  |
-|  banco próprio / cache / processo com identidade de Run      |
-+--------------------------------------------------------------+
-```
-
-## Fluxo-alvo de uma missão com código
+## Fluxo de uma missão com código
 
 1. O Orchestrator recebe um Ticket ou pedido de Task.
 2. Regras classificam o trabalho; modelos de decisão podem recomendar dimensões adicionais.
@@ -60,7 +71,7 @@ Runs bloqueados vinculados a Issue comentam motivo e link de inspeção, e respo
 
 ## Persistência
 
-PostgreSQL é a fonte de verdade do estado de coordenação. A v0.1 usa tabelas pequenas e detalhes `jsonb` para acelerar a evolução:
+PostgreSQL é a fonte de verdade do estado de coordenação. As tabelas são pequenas e guardam detalhes em `jsonb`:
 
 - `projects`: repositório, branch base, política, inclusive filtros/preferências de Runner e
   concorrência por projeto, configuração GitHub (`github`), versão de Modelo de decisão
@@ -112,6 +123,18 @@ PostgreSQL é a fonte de verdade do estado de coordenação. A v0.1 usa tabelas 
   `ratchet.debt-registered`, `ratchet.selected`, `ratchet.blocked`,
   `ratchet.skipped` e `run.created`/`run.classified` sem segredos
   ([ADR 0048](adr/0048-task-ratchet-por-relogio-com-pr-pequeno.md));
+- `access_tokens`: hash, dono (Runner ou operador), superfície, validade, revogação e rotação de cada
+  credencial; o valor do token nunca é gravado
+  ([ADR 0080](adr/0080-acesso-autenticado-pela-tailnet.md));
+- `specs` e `spec_turns`: Spec, versão aprovada, Issue e Missão, com uma linha por mensagem que
+  guarda a resposta e o documento daquela versão ([ADR 0085](adr/0085-spec-por-conversa.md));
+- `work_dependencies` e `work_completions`: arestas de bloqueio entre recortes, Issues e Runs e
+  declarações de conclusão; elegibilidade e caminho crítico são calculados no claim
+  ([ADR 0081](adr/0081-grafo-de-trabalho-na-fila.md));
+- `ci_experiments`: medição inicial, hipótese, medição final e veredito de cada Experimento de CI
+  ([ADR 0090](adr/0090-experimento-de-ci.md));
+- `run_integration_intents`: intenção de integrar, gravada antes do efeito, com o workspace temporário
+  a limpar depois de uma queda;
 - `runners`: identidade, tipo, perfil, capacidades, margens, última medição, saúde, portão de
   reconciliação, manifestos locais reportados (`manifest_reports`, `manifest_reported_at`),
   estágio de capacidade, detalhes/valores da última avaliação e verificação de recuperação
@@ -628,7 +651,8 @@ O **Cofre** separa decidir de abrir ([ADR 0094](adr/0094-cofre-e-broker.md)). A 
 chave pública; o Orchestrator guarda o valor selado (`vault_secrets`), confere a Concessão
 (`vault_grants`) e grava cada uso (`vault_uses`); o Broker (`apps/vault`), em outro processo e atrás de
 um socket local, tem a chave privada e faz a chamada. As regras de uso ficam em
-`packages/core/lib/secret-use.ts`, a cifra em `packages/vault` e o catálogo em `packages/integrations`.
+`packages/core/lib/secret-use.ts`, a cifra em `packages/vault` e o catálogo de serviços, com ações
+fechadas, em `packages/integrations` ([ADR 0098](adr/0098-catalogo-de-integracoes.md)).
 Pessoas usam `GET /api/vault`, `GET /api/vault/uses`, `POST /api/vault/secrets` e
 `POST /api/vault/rekey`; conceder, revogar e apagar são Operações. O Runner abre, para cada Run com
 Concessão, um socket próprio em `/tmp/sf-run-*`, que some com o Run. `apps/integrations` e `apps/browse`
@@ -667,12 +691,33 @@ As **Escolhas** ([ADR 0097](adr/0097-escolhas-dos-agentes.md)) chegam pelo mesmo
 Os eventos `dispatcher.answered`, `dispatcher.command`, `choices.recorded`, `choices.refused` e
 `choice.reviewed` são do Run e saem por `GET /api/stream`.
 
+A **Spec** é construída em conversa: cada mensagem cria um Run `decompose` somente leitura, e uma
+pessoa aprova a versão que leu. `discuss-spec`, `publish-spec` e `dispatch-spec` são Operações
+([ADR 0085](adr/0085-spec-por-conversa.md)). A ordem dos Runs despachados vem do **grafo de trabalho**:
+um recorte bloqueado não é ofertado, e recortes com caminhos em comum não andam ao mesmo tempo
+([ADR 0081](adr/0081-grafo-de-trabalho-na-fila.md)).
+
+O Runner entrega ao Harness um **Perfil de agente** versionado e um contexto em camadas, com orçamento
+de tokens. Regras e contrato nunca são cortados; evidência que não cabe vira páginas em arquivo
+([ADR 0082](adr/0082-perfis-de-agente-e-orcamento-de-contexto.md)). As **skills** do projeto são lidas do
+commit base, só quando `policy.skills` as libera, e ficam registradas com versão e checksum
+([ADR 0091](adr/0091-skills-do-projeto.md)).
+
+A **Retro** parte da causa que se repete em pelo menos três Runs distintos
+([ADR 0092](adr/0092-retro-pela-causa-repetida.md)). Uma mudança de CI passa por um **Experimento de
+CI**, medido antes e depois; a que é recusada gera um Run que a desfaz
+([ADR 0090](adr/0090-experimento-de-ci.md)).
+
+Uma **release** é um commit instalado à parte do checkout, com ativação conferida e volta para a
+anterior. A automanutenção exige Orçamento próprio e nunca roda do checkout em uso
+([ADR 0093](adr/0093-releases-instaladas-e-automanutencao.md)).
+
 A superfície MCP (`apps/mcp`) é um adaptador stdio JSON-RPC 2.0 fino sobre a mesma camada única:
 expõe uma ferramenta por operação do catálogo (mais `natural_language_command`,
 `get_decisions_center`, `list_operations` e `get_operation`) e encaminha operações para
 `POST /api/operations` e comandos para `POST /api/commands`, forçando `actor.surface = "mcp"` e
 sem política, confirmação ou efeito próprios. O Orchestrator recusa `Host` fora da lista permitida,
-`Origin` e POST não JSON; fora do loopback, toda requisição precisa de token ou identidade do
+`Origin` de outro host e POST não JSON; fora do loopback, toda requisição precisa de token ou identidade do
 Tailscale Serve ([ADR 0080](adr/0080-acesso-autenticado-pela-tailnet.md));
 paridade API/CLI/MCP cobre estado, decisão de política e auditoria sanitizada, incluindo
 confirmação, autonomia, validação de integração, publicação nível 4 e recusa permanente de
@@ -900,10 +945,12 @@ O painel ([ADR 0084](adr/0084-painel-web.md)) vive em `apps/web`, é servido pel
 arquivos estáticos e só usa a API. Cancelar, redirecionar e pedir correção de um Run são Operações
 estruturadas ([ADR 0083](adr/0083-controle-de-run-por-operacao.md)).
 
-## Requisitos de segurança da arquitetura-alvo
+## Requisitos de segurança
 
 - Nenhum Runner recebe permissão além da política do projeto.
-- Segredos ficam no ambiente do Runner, nunca em eventos ou artefatos.
+- Credenciais dos serviços da IntraCode ficam no ambiente de cada processo; segredos dos projetos ficam
+  selados no Cofre, e só o Broker os abre ([ADR 0094](adr/0094-cofre-e-broker.md)). Nenhum deles aparece
+  em eventos ou artefatos.
 - A limpeza exige identidade local comprovada; nome de arquivo ou porta não basta.
 - A reserva de recurso compartilhado só governa admissão: não autoriza criar, alterar ou remover o
   recurso subjacente nem concede propriedade para Limpeza.

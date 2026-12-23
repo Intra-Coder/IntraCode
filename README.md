@@ -26,6 +26,9 @@ Conceitos na ordem de aprendizado:
 - [Modelos de decisão e fallback](docs/learn/decisions.md)
 - <a name="orçamento-cotas-uso-estimativas-seleção-e-fallback"></a>[Missões, custo e métricas](docs/learn/cost-and-metrics.md)
 - [Triggers, filas e manutenção](docs/learn/queues-and-maintenance.md)
+- [Cofre e integrações](docs/learn/vault.md)
+- [QA por intenção](docs/learn/qa.md)
+- [Conversar com a IntraCode](docs/learn/dispatcher.md)
 - [Retenção e expiração](docs/learn/retention.md)
 
 ## Guides
@@ -51,6 +54,8 @@ Conceitos na ordem de aprendizado:
 
 - [Índice da referência](docs/reference/index.md): exportações públicas por pacote e módulo.
 - <a name="comandos"></a>[CLI](docs/reference/cli.md): comandos e flags.
+- [API HTTP](docs/reference/orchestrator.md): rotas do Orchestrator.
+- [Ferramentas MCP](docs/reference/mcp.md): ferramentas da Superfície MCP.
 - [Ambiente](docs/reference/environment.md): variáveis de ambiente.
 
 ## Verificação local

@@ -123,6 +123,8 @@ Regras:
 | Integration validation | Candidato aprovado ou `dev` avançou | Composição validada | Revisão humana/integração |
 | Retro | Amostra de PR integrado | Proposta de melhoria | Revisão humana |
 | Ratchet | Relógio | Dívida reduzida em PR pequeno | Revisão |
+| QA | Pedido humano ou entrega corrigida | Avaliação das Intenções com evidência | Correção ou aceite humano |
+| Dispatch | Mensagem de uma pessoa | Resposta e Operações propostas | Autorização humana, quando exigida |
 
 ## 10. Seleção de recursos e modelos
 
@@ -195,7 +197,7 @@ Nenhuma declaração de agente substitui verificação determinística. Revisão
 | 3 | Integrar em branch autorizada |
 | 4 | Publicar em ambiente autorizado |
 
-O piloto no projeto consumidor começa no nível 2. A IntraCode pode pausar implementações e concentrar capacidade em revisões e integrações. A interface humana terá uma central de decisões e comandos em linguagem natural que geram operações estruturadas sujeitas às políticas.
+O piloto no projeto consumidor começa no nível 2. A IntraCode pode pausar implementações e concentrar capacidade em revisões e integrações. A interface humana tem uma central de decisões e comandos em linguagem natural que geram operações estruturadas sujeitas às políticas.
 
 ## 14. Operação e auditoria
 
@@ -226,12 +228,19 @@ Métricas principais: entregas aceitas, tempo até integração, aprovação na 
 
 ## 16. Critérios de aceite gerais
 
-- [ ] Um Run sobrevive à queda do processo do Orchestrator e é reconciliado na retomada.
+- [x] Um Run sobrevive à queda do processo do Orchestrator e é reconciliado na retomada
+  (cenário C de [Cenários A–P](docs/operations/2026-12-23-cenarios-a-p.md)).
 - [x] Capacidade indisponível produz `blocked` com motivo, sem iniciar o Harness (`bun run test:pilot`).
-- [ ] Entrega persistida libera recursos exclusivos; entrega não persistida bloqueia descarte.
-- [ ] Limpeza repetida não altera recursos compartilhados nem duplica remoções.
-- [ ] Um fallback nunca escolhe provedor/modelo proibido pela política do projeto.
-- [ ] Uma revisão sempre aponta para o commit exato revisado.
+- [x] Entrega persistida libera recursos exclusivos; entrega não persistida bloqueia descarte
+  (INC-19 e INC-20 do [mapa de incidentes](docs/incident-map.md); `packages/core/tests/core.test.ts`).
+- [x] Limpeza repetida não altera recursos compartilhados nem duplica remoções
+  (INC-21 do [mapa de incidentes](docs/incident-map.md); `packages/core/tests/retention.test.ts` e
+  `apps/runner/src/reconcile.test.ts`).
+- [x] Um fallback nunca escolhe provedor/modelo proibido pela política do projeto
+  (`packages/core/tests/fallback-selection.test.ts`).
+- [x] Uma revisão sempre aponta para o commit exato revisado
+  ([ADR 0050](docs/adr/0050-revisao-automatizada-em-run-novo-e-vinculada-ao-commit.md);
+  `packages/core/tests/review.test.ts` e `packages/core/tests/acceptance.test.ts`).
 - [x] Um comando humano gera uma operação auditável e respeita a autonomia configurada
   ([ADR 0054](docs/adr/0054-operacoes-estruturadas-autonomia-e-auditoria.md),
   [ADR 0058](docs/adr/0058-decisoes-humanas-operacoes-e-auditoria.md),

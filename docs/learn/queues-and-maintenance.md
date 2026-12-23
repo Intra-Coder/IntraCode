@@ -246,6 +246,8 @@ A Task Ratchet depende do [Item de dívida delimitado](#item-de-divida-delimitad
 
 Retrospectivas dependem da memória da equipe e podem virar sugestão executável sem evidência. Uma **Proposta Retro** é a proposta sanitizada e versionada produzida pela Task Retro a partir de uma amostra configurável de PRs integrados ou de um período definido.
 
+O alvo sai de uma **Repetição**: a mesma causa de falha, bloqueio ou recusa em pelo menos três Runs da mesma Task no período, entregues ou não. A mais frequente define o problema, e a meta é reduzir a taxa dela à metade. Sem repetição, vale o custo por Entrega aceita. A decisão está no [ADR 0092](../adr/0092-retro-pela-causa-repetida.md).
+
 A proposta contém problema, evidência, hipótese, métrica esperada, custo estimado, escopo sugerido, origem auditada e artefatos com checksum. A coleta usa apenas estado estruturado, métricas e evidências persistidas, nunca prompt, erro ou conversa do Harness. A métrica esperada referencia uma definição versionada, como `cost-per-accepted-delivery` v1, com baseline e alvo. A proposta fica `pending` de decisão humana e nunca cria Trigger nem Run automaticamente. O orçamento e a capacidade dedicados esgotados ou não configurados bloqueiam com `retro.blocked`, sem proposta nem Run. A API pública expõe [`buildRetroProposal`](../reference/core/retro-ratchet.md#buildRetroProposal) e [`validateRetroProposal`](../reference/core/retro-ratchet.md#validateRetroProposal).
 
 ```json

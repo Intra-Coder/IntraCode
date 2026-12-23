@@ -87,7 +87,7 @@ A Operação estruturada é a base do [Comando em linguagem natural](#comando-em
 Uma pessoa pode intervir em um Run sem tocar no Runner nem no banco:
 
 - **Cancelar** encerra um Run que ainda não terminou e exige confirmação. O Runner para o Harness e preserva para recuperação o que não foi entregue.
-- **Redirecionar** muda o Runner ou o modelo de um Run na fila. O modelo precisa estar na política do projeto.
+- **Redirecionar** muda o **Direcionamento** de um Run na fila: o Runner ou o modelo que uma pessoa fixou. Ele restringe a política do projeto e nunca a amplia.
 - **Pedir correção** transforma feedback sobre uma entrega revisada em um [Rework](#rework), na mesma branch e no mesmo PR. Ele conta no [limite de tentativas](#limite-de-tentativas-de-rework) e passa por nova revisão.
 
 As três são [Operações estruturadas](#operacao-estruturada). Na CLI, use `run cancel`, `run redirect` e `run request-rework`.

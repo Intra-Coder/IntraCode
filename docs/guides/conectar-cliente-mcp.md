@@ -1,10 +1,10 @@
 # Conectar um cliente MCP
 
-Você conecta um cliente MCP ao adaptador stdio do Orchestrator em loopback. Ao final, o cliente lista ferramentas, lê a central e executa Operações estruturadas com a mesma política, confirmação e auditoria da API e da CLI.
+Você conecta um cliente MCP ao Orchestrator pelo adaptador stdio. Ao final, o cliente lista ferramentas, lê a central e executa Operações estruturadas com a mesma política, confirmação e auditoria da API e da CLI.
 
 ## Antes de começar
 
-- O Orchestrator está no ar em um endereço de loopback. O adaptador é uma [Superfície MCP](../learn/delivery.md#superficie-mcp) sobre as mesmas [Operações estruturadas](../learn/delivery.md#operacao-estruturada) e a mesma [Central de decisões](../learn/delivery.md#central-de-decisoes) do [Orchestrator](../learn/overview.md#orchestrator).
+- O Orchestrator está no ar. O adaptador é uma [Superfície MCP](../learn/delivery.md#superficie-mcp) sobre as mesmas [Operações estruturadas](../learn/delivery.md#operacao-estruturada) e a mesma [Central de decisões](../learn/delivery.md#central-de-decisoes) do [Orchestrator](../learn/overview.md#orchestrator).
 - O projeto consumidor está cadastrado. Veja [Configurar o projeto consumidor](configurar-projeto-consumidor.md).
 - O cliente MCP suporta servidor stdio JSON-RPC 2.0 delimitado por linha.
 - Você entende [Decisão de política](../learn/delivery.md#decisao-de-politica), [Autonomia](../learn/delivery.md#autonomia) e [Comando em linguagem natural](../learn/delivery.md#comando-em-linguagem-natural).
@@ -31,7 +31,7 @@ O exemplo abaixo é um bloco genérico de configuração de cliente MCP. Ajuste 
     "software-factory": {
       "command": "bun",
       "args": ["run", "mcp"],
-      "cwd": "/caminho/absoluto/para/software-factory",
+      "cwd": "/caminho/absoluto/para/IntraCode",
       "env": {
         "FACTORY_ORCHESTRATOR_URL": "http://127.0.0.1:4310"
       }
@@ -54,17 +54,7 @@ printf '%s\n' \
   | bun run mcp
 ```
 
-A notificação `notifications/initialized` não produz resposta. O `tools/list` devolve as ferramentas derivadas do catálogo de operações e as leituras da central:
-
-```text
-create_trigger, respond_to_blocked, approve_decision, reject_decision,
-retry_blocked_run, cancel_operation, pause_implementations, resume_implementations,
-authorize_integration, authorize_publication, promote_dev_to_main,
-decide_retro_proposal, natural_language_command, get_decisions_center,
-list_operations, get_operation
-```
-
-`ping` devolve `{}`. Um método desconhecido devolve erro JSON-RPC `-32601`; JSON inválido devolve `-32700`; requisição inválida devolve `-32600`; ferramenta desconhecida ou argumento obrigatório ausente devolve `-32602`.
+A notificação `notifications/initialized` não produz resposta. O `tools/list` devolve as operações, o comando em linguagem natural e as leituras da central. Os nomes, os campos e os códigos de erro estão em [Ferramentas MCP](../reference/mcp.md).
 
 ### 4. Chame ferramentas de leitura e de operação
 
@@ -124,7 +114,7 @@ printf '%s\n' \
 
 - Em loopback sem autenticação, o `actor.id` é uma declaração humana auditada. Com token, o Orchestrator usa a identidade do token e ignora a declarada.
 - Não há papéis por operador: todo operador autenticado alcança as mesmas operações, sujeitas à política do projeto.
-- O adaptador não envia `Origin`. O Orchestrator recusa `Host` fora da lista permitida e POST sem JSON ou com `Origin`.
+- O adaptador não envia `Origin`. O que o Orchestrator recusa está em [Regras das requisições](../reference/orchestrator.md#regras-das-requisições).
 - Ferramentas de operação usam `POST /api/operations`; `natural_language_command` usa `POST /api/commands`; as leituras usam `GET /api/decisions-center`, `GET /api/operations` e `GET /api/operations/:id`. Não existe caminho privilegiado.
 - Erros de transporte viram `isError: true` sem ecoar o corpo da requisição.
 

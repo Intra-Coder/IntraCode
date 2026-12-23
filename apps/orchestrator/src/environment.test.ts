@@ -378,6 +378,8 @@ describe("settings of IntraCode", () => {
       "FACTORY_COMMENT_MARKER",
       "FACTORY_INTEGRATIONS",
       "FACTORY_RUNNER_WORKSPACE_ROOT",
+      "FACTORY_WEB_DIR",
+      "PORT",
     ]);
   });
 
