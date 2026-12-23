@@ -31,7 +31,7 @@ O piloto sobe Orchestrator, Runner, PostgreSQL local e um remoto GitHub de fixtu
 bun run test:pilot
 ```
 
-Os cenários rodam em cinco grupos, um por CPU ao mesmo tempo: `resources`, `capacity`, `review`, `decisions` e `proposals`. Cada grupo tem banco, portas e diretórios próprios, e o comando imprime o log completo de quem falhar. Para repetir só um grupo:
+Os cenários rodam em cinco grupos, um a cada duas CPUs ao mesmo tempo e pelo menos dois quando há duas: `resources`, `capacity`, `review`, `decisions` e `proposals`. Cada grupo tem banco, portas e diretórios próprios, e o comando imprime o log completo de quem falhar. Para repetir só um grupo:
 
 ```sh
 bun run test:pilot review
