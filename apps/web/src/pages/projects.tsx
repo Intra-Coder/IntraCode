@@ -37,7 +37,7 @@ function ProjectSheet({
   const [name, setName] = useState(project?.name ?? "");
   const [repoPath, setRepoPath] = useState(project?.repoPath ?? "");
   const [gitRemote, setGitRemote] = useState(project?.gitRemote ?? "");
-  const [baseBranch, setBaseBranch] = useState(project?.baseBranch ?? "main");
+  const [baseBranch, setBaseBranch] = useState(project?.baseBranch ?? "dev");
   const [repository, setRepository] = useState(
     project?.github?.repository ?? "",
   );
@@ -114,6 +114,7 @@ function ProjectSheet({
       <Field
         label="Ramo de onde os trabalhos partem"
         required
+        hint="Por enquanto, só dev. Ele precisa existir no endereço do Git; levar para main é decisão sua."
         value={baseBranch}
         onChange={setBaseBranch}
       />
