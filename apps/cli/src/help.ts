@@ -56,6 +56,7 @@ Uso:
   bun run sf -- run visual-evidence RUN_ID [--json]
   bun run sf -- run visual-review RUN_ID [--json]
   bun run sf -- run rework RUN_ID [--json]
+  bun run sf -- run validation RUN_ID [--json]
   bun run sf -- run lineage RUN_ID [--json]
   bun run sf -- run context RUN_ID [--json]
   bun run sf -- run proofs RUN_ID [--json]
