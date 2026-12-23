@@ -1,0 +1,12 @@
+import { describe, expect, test } from "bun:test";
+import { run{{pascalCase name}} } from "../index";
+
+describe("@software-factory/{{dashCase name}}", () => {
+  test("runs through the entry point", () => {
+    expect(run{{pascalCase name}}("  value  ")).toBe("value");
+  });
+
+  test("rejects empty input", () => {
+    expect(() => run{{pascalCase name}}("  ")).toThrow("input is required");
+  });
+});

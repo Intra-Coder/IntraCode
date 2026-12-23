@@ -1,0 +1,17 @@
+name: Set up PostgreSQL 18
+description: Starts a disposable PostgreSQL 18 on the /tmp socket for the current user.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        sudo install -d /etc/postgresql-common
+        echo "create_main_cluster = false" | sudo tee /etc/postgresql-common/createcluster.conf >/dev/null
+        sudo apt-get update -qq
+        sudo apt-get install -y -qq postgresql-common >/dev/null
+        sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y >/dev/null
+        sudo apt-get install -y -qq postgresql-18 >/dev/null
+        bin=/usr/lib/postgresql/18/bin
+        echo "$bin" >> "$GITHUB_PATH"
+        "$bin/initdb" --auth=trust --username="$USER" -D "$RUNNER_TEMP/pg" >/dev/null
+        "$bin/pg_ctl" -D "$RUNNER_TEMP/pg" -o "-k /tmp -c fsync=off -c max_connections=200" -l "$RUNNER_TEMP/pg.log" -w start

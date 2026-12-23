@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, dev]
+
+permissions:
+  contents: read
+
+# A new push makes the previous result of the same pull request useless.
+concurrency:
+  group: ci-${{ github.head_ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  fast:
+    name: Fast Gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      pilot: ${{ steps.scope.outputs.pilot }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The merge of the pull request and its base, to list what changed.
+          fetch-depth: 2
+      - uses: ./.github/actions/setup
+      - run: bun run check:fast
+      - id: scope
+        run: bun tools/ci/pilot-scope.ts >> "$GITHUB_OUTPUT"
+
+  tests:
+    name: PR Gate / tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+      - uses: ./.github/actions/postgres
+      - run: bun tools/ci/gate.ts tests
+
+  pilot:
+    name: PR Gate / pilot
+    # Skipped only when the pull request cannot affect it, such as one of docs.
+    needs: fast
+    if: needs.fast.outputs.pilot == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The pilot restores and pushes real history, which a shallow clone lacks.
+          fetch-depth: 0
+      - uses: ./.github/actions/setup
+      - uses: ./.github/actions/postgres
+      - run: git config --global user.name ci && git config --global user.email ci@example.invalid
+      - run: bun run test:pilot

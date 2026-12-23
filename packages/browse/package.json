@@ -1,0 +1,11 @@
+{
+  "name": "@software-factory/browse",
+  "version": "0.1.0",
+  "type": "module",
+  "dependencies": {
+    "@software-factory/core": "workspace:*",
+    "@software-factory/vault": "workspace:*",
+    "axe-core": "4.14.1",
+    "playwright-core": "1.63.0"
+  }
+}

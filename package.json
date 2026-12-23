@@ -1,0 +1,42 @@
+{
+  "name": "software-factory",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "test": "bun test",
+    "access": "bun apps/orchestrator/src/access-admin.ts",
+    "plop": "plop",
+    "typecheck": "tsc --incremental --tsBuildInfoFile node_modules/.cache/tsc/root && tsc -p apps/web --incremental --tsBuildInfoFile node_modules/.cache/tsc/web",
+    "web:build": "bun run --cwd apps/web build",
+    "test:web": "bun run web:build && bun run --cwd apps/web e2e",
+    "web:dev": "bun run --cwd apps/web dev",
+    "lint:boundaries": "depcruise packages apps",
+    "check": "bun tools/ci/gate.ts check",
+    "check:fast": "bun tools/ci/gate.ts fast",
+    "deps:check": "bun tools/deps/check.ts",
+    "qa:measure": "bun packages/browse/tests/shop/measure.ts",
+    "test:pilot": "bun apps/runner/src/pilot.ts",
+    "orchestrator:dev": "bun run apps/orchestrator/src/index.ts",
+    "runner:dev": "bun run apps/runner/src/index.ts",
+    "mcp": "bun run apps/mcp/src/index.ts",
+    "vault": "bun run apps/vault/src/index.ts",
+    "sf": "bun run apps/cli/src/index.ts",
+    "release": "bun tools/release/index.ts",
+    "docs:check": "bun run tools/docs/check.ts",
+    "docs:settings": "bun run tools/docs/settings.ts",
+    "docs:signatures": "bun run tools/docs/signatures.ts",
+    "docs:urls": "bun run tools/docs/urls.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "dependency-cruiser": "18.9.1",
+    "plop": "4.0.5",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,11 @@
+
+
+# Assunto (até 72 caracteres): em inglês, no imperativo, com o efeito para quem usa.
+#   Keep the reservation while a delivery uploads
+#
+# Corpo: por que a mudança existe e o que ela exige de quem atualiza. O diff já mostra o quê.
+# Um commit, um efeito. Se o assunto pede "and", separe em dois.
+#
+# Rodapé, quando houver:
+#   Closes #12
+#   Co-authored-by: Nome <e-mail>

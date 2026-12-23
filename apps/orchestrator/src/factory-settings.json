@@ -1,0 +1,527 @@
+{
+  "FACTORY_ACCESS_TOKEN": {
+    "default": null,
+    "example": "sft_…",
+    "description": "Token enviado por Runner, CLI e Superfície MCP. Não é trocado automaticamente; prefira FACTORY_ACCESS_TOKEN_FILE."
+  },
+  "FACTORY_ACCESS_TOKEN_FILE": {
+    "default": null,
+    "example": "/home/factory/.software-factory/token",
+    "description": "Arquivo com o token, legível somente pelo dono. Tem precedência sobre FACTORY_ACCESS_TOKEN. O Runner troca o conteúdo na metade da validade."
+  },
+  "FACTORY_ALLOWED_HOSTS": {
+    "default": null,
+    "example": "factory.example.ts.net",
+    "description": "Lista separada por vírgulas de valores de Host aceitos pelo Orchestrator além do loopback. Torna a autenticação obrigatória."
+  },
+  "FACTORY_AUTH": {
+    "default": "auto",
+    "example": "required",
+    "description": "auto exige autenticação quando há exposição fora do loopback, required exige sempre e off só é aceito no loopback."
+  },
+  "FACTORY_BASE_CHECK_CACHE_MS": {
+    "default": "1000",
+    "example": "1000",
+    "description": "Intervalo mínimo em milissegundos entre observações da Base do projeto por projeto no Orchestrator. Valor inteiro não negativo; zero desliga o cache e valores inválidos usam 1000."
+  },
+  "FACTORY_BIND_HOST": {
+    "default": "127.0.0.1",
+    "example": "100.100.1.2",
+    "description": "Endereço de escuta do Orchestrator. Aceita loopback ou endereço Tailscale; qualquer outro impede o início."
+  },
+  "FACTORY_BROWSE": {
+    "default": "definida pelo Runner por Run",
+    "example": "{\"origins\":[],\"serve\":{...},\"worktree\":\"...\"}",
+    "description": "Escopo do navegador do Run, entregue ao servidor de navegação. Não é configuração do operador."
+  },
+  "FACTORY_BROWSE_COMMAND": {
+    "default": "o servidor deste repositório, no host",
+    "example": "factory-browse",
+    "description": "Comando que inicia o servidor de navegação. Obrigatório com FACTORY_SANDBOX=docker, porque a imagem precisa trazê-lo; sem ele, o Run segue sem navegador. Lida pelo Runner."
+  },
+  "FACTORY_CACHE_BUDGETS_MB": {
+    "default": null,
+    "example": "{\"exemplo\":512}",
+    "description": "Objeto JSON com orçamento de cache em MiB por projeto no Runner, sobrepondo o orçamento global. Entrada inválida ou vazia é ignorada."
+  },
+  "FACTORY_CACHE_BUDGET_MB": {
+    "default": "1024",
+    "example": "1024",
+    "description": "Orçamento de cache em MiB por Runner no cálculo de excedente da Limpeza. Número não negativo; inválido usa o padrão de 1024 MiB."
+  },
+  "FACTORY_CHROMIUM": {
+    "default": "o Chromium instalado pelo Playwright",
+    "example": "/usr/bin/chromium",
+    "description": "Executável do Chromium usado na navegação e nos testes do painel. Lida pelo Runner."
+  },
+  "FACTORY_CLEANUP_DISK_PRESSURE_MB": {
+    "default": "8192",
+    "example": "8192",
+    "description": "Limiar de disco livre em MiB abaixo do qual o Runner considera pressão de disco para a Limpeza. Número não negativo; inválido usa 8192 MiB."
+  },
+  "FACTORY_CLEANUP_INTERVAL_MS": {
+    "default": "60000",
+    "example": "60000",
+    "description": "Intervalo em milissegundos da varredura periódica de Limpeza no Runner. Valor positivo; inválido usa 60000 ms."
+  },
+  "FACTORY_COMMENT_MARKER": {
+    "default": "valor fixo \"<!-- software-factory:\"",
+    "example": "const FACTORY_COMMENT_MARKER = \"<!-- software-factory:\";",
+    "description": "Não é variável de ambiente. É a constante exportada em packages/github/lib/identity.ts usada como marcador dos comentários gerados pela IntraCode no GitHub; o polling ignora esses comentários na leitura de comandos e os reconhece como comentários de bloqueio. Valor fixo, não configurável por ambiente."
+  },
+  "FACTORY_DATABASE_TIMEOUT_MS": {
+    "default": "5000",
+    "example": "5000",
+    "description": "Timeout em milissegundos dos comandos psql executados pelo adapter PostgreSQL local do Runner. Valor positivo; inválido usa 5000 ms."
+  },
+  "FACTORY_DATABASE_URL": {
+    "default": "Orchestrator: postgres:///software_factory?host=/tmp; Runner: sem padrão",
+    "example": "postgres:///software_factory?host=/tmp",
+    "description": "Conexão PostgreSQL usada pelo Orchestrator para persistência e pelo adapter local do Runner para catálogo, sessões e bancos temporários. O Runner não aplica padrão e fica com o adapter indisponível quando a variável está ausente."
+  },
+  "FACTORY_DECISION_MODEL_ACTIVATION_TIMEOUT_MS": {
+    "default": "5000",
+    "example": "5000",
+    "description": "Tempo máximo em milissegundos de uma chamada do Modelo de decisão durante a ativação no Orchestrator. Valor limitado entre 1 e 600000 ms; inválido usa 5000 ms."
+  },
+  "FACTORY_DECISION_MODEL_API_KEY": {
+    "default": null,
+    "example": "sua-chave",
+    "description": "Credencial genérica para provedores de Modelo de decisão diferentes de fixture, tentada antes das chaves específicas do provedor. Lida pela configuração de @software-factory/decisions no Orchestrator; enviada apenas em cabeçalho HTTP e tratada como segredo na redação."
+  },
+  "FACTORY_DECISION_MODEL_BASE_URL": {
+    "default": null,
+    "example": "https://api.openai.com/v1",
+    "description": "URL base genérica do endpoint de Modelo de decisão, tentada antes das URLs específicas do provedor. Lida pela configuração de @software-factory/decisions no Orchestrator; precisa ser URL http ou https sem credenciais."
+  },
+  "FACTORY_DECISION_MODEL_COST_PER_CALL_USD": {
+    "default": null,
+    "example": "0.0025",
+    "description": "Custo por chamada em USD usado nas Avaliações históricas quando o adapter do Modelo de decisão não reporta custo próprio. Precisa ser número não negativo; lido pelo Orchestrator e pelo factory de @software-factory/decisions."
+  },
+  "FACTORY_DECISION_MODEL_FIXTURE_ALTERNATIVE": {
+    "default": "primeira alternativa da Definição de Modelo de decisão",
+    "example": "medium",
+    "description": "Alternativa recomendada pelo adapter fixture quando nenhum gatilho de falha é solicitado no ticket. Lida pelo seletor de fixture do Orchestrator."
+  },
+  "FACTORY_DECISION_MODEL_FIXTURE_CONFIDENCE": {
+    "default": "0.8",
+    "example": "0.8",
+    "description": "Confiança numérica entre 0 e 1 retornada pelo adapter fixture; valor fora do intervalo usa 0.8. Lida pelo seletor de fixture do Orchestrator."
+  },
+  "FACTORY_DECISION_MODEL_FIXTURE_COST_AMOUNT": {
+    "default": null,
+    "example": "0.002",
+    "description": "Valor de custo reportado pelo adapter fixture, combinado com a moeda de custo do fixture. Lido pelo runtime de observação do Orchestrator."
+  },
+  "FACTORY_DECISION_MODEL_FIXTURE_COST_CURRENCY": {
+    "default": "USD",
+    "example": "USD",
+    "description": "Moeda do custo reportado pelo adapter fixture quando o valor de custo do fixture é definido. Lido pelo runtime de observação do Orchestrator."
+  },
+  "FACTORY_DECISION_MODEL_FIXTURE_DELAY_MS": {
+    "default": "0",
+    "example": "0",
+    "description": "Atraso em milissegundos simulado pelo adapter fixture antes de responder; valores positivos são limitados a 10000 ms e não positivos viram 0. Lido pelo seletor de fixture do Orchestrator."
+  },
+  "FACTORY_DECISION_MODEL_FIXTURE_JUSTIFICATION": {
+    "default": "Recomendação de fixture em Modo de observação.",
+    "example": "Recomendação de teste local",
+    "description": "Justificativa curta retornada pelo adapter fixture. Lida pelo seletor de fixture do Orchestrator."
+  },
+  "FACTORY_DECISION_MODEL_ID": {
+    "default": null,
+    "example": "fixture-decision-model",
+    "description": "Identificador do Modelo de decisão usado pelo adapter configurado. Lido pela configuração de @software-factory/decisions no Orchestrator; precisa ser identificador válido junto com a versão."
+  },
+  "FACTORY_DECISION_MODEL_OBSERVATION_TIMEOUT_MS": {
+    "default": "30000",
+    "example": "30000",
+    "description": "Tempo máximo em milissegundos de chamadas do Modelo de decisão no Modo de observação. Valor limitado entre 1 e 600000 ms; inválido usa 30000 ms."
+  },
+  "FACTORY_DECISION_MODEL_PROVIDER": {
+    "default": null,
+    "example": "fixture",
+    "description": "Seleciona o adapter de Modelo de decisão: jev, openai-decisions, gemini-decisions ou fixture, com aliases aceitos como openai e gemini. Vazio opera somente com regras determinísticas; lido pela configuração de @software-factory/decisions no Orchestrator."
+  },
+  "FACTORY_DECISION_MODEL_TIMEOUT_MS": {
+    "default": "30000",
+    "example": "30000",
+    "description": "Timeout em milissegundos das chamadas HTTP do adapter de Modelo de decisão. Inteiro entre 1 e 600000; lido pela configuração de @software-factory/decisions no Orchestrator."
+  },
+  "FACTORY_DECISION_MODEL_VERSION": {
+    "default": null,
+    "example": "2026-12-18.1",
+    "description": "Versão do Modelo de decisão usado pelo adapter configurado. Lida pela configuração de @software-factory/decisions no Orchestrator; precisa ser identificador válido junto com o identificador."
+  },
+  "FACTORY_DEPENDENCY_PROBE_INTERVAL_MS": {
+    "default": "1000",
+    "example": "1000",
+    "description": "Tempo em milissegundos que o Runner reutiliza o resultado da sondagem de dependências (git, opencode e PostgreSQL configurado). Valor não negativo; zero força nova sondagem a cada leitura; inválido usa 1000 ms."
+  },
+  "FACTORY_GEMINI_API_KEY": {
+    "default": null,
+    "example": "sua-chave-gemini",
+    "description": "Credencial alternativa específica do provedor gemini-decisions, usada quando a credencial genérica e a credencial primária do provedor não estão definidas. Lida pela configuração de @software-factory/decisions no Orchestrator."
+  },
+  "FACTORY_GEMINI_API_URL": {
+    "default": "https://generativelanguage.googleapis.com/v1beta quando nenhuma URL é definida",
+    "example": "https://generativelanguage.googleapis.com/v1beta",
+    "description": "Terceira URL base alternativa para o provedor gemini-decisions, após a URL genérica e as URLs específicas anteriores. Lida pela configuração de @software-factory/decisions no Orchestrator."
+  },
+  "FACTORY_GEMINI_BASE_URL": {
+    "default": "https://generativelanguage.googleapis.com/v1beta quando nenhuma URL é definida",
+    "example": "https://generativelanguage.googleapis.com/v1beta",
+    "description": "Segunda URL base alternativa para o provedor gemini-decisions, após a URL genérica e antes da URL de API. Lida pela configuração de @software-factory/decisions no Orchestrator."
+  },
+  "FACTORY_GEMINI_DECISIONS_API_KEY": {
+    "default": null,
+    "example": "sua-chave-gemini",
+    "description": "Credencial primária específica do provedor gemini-decisions. Lida pela configuração de @software-factory/decisions no Orchestrator e tratada como segredo."
+  },
+  "FACTORY_GEMINI_DECISIONS_BASE_URL": {
+    "default": "https://generativelanguage.googleapis.com/v1beta quando nenhuma URL é definida",
+    "example": "https://generativelanguage.googleapis.com/v1beta",
+    "description": "URL base primária específica do provedor gemini-decisions, tentada antes das URLs alternativas. Lida pela configuração de @software-factory/decisions no Orchestrator."
+  },
+  "FACTORY_GEMINI_DECISION_MODEL_API_KEY": {
+    "default": null,
+    "example": "sua-chave-gemini",
+    "description": "Valor tratado como segredo conhecido pelo Orchestrator na redação de eventos, artefatos e erros de Modelo de decisão. Não participa da resolução do adapter em @software-factory/decisions, que usa a credencial específica do provedor ou a genérica."
+  },
+  "FACTORY_GITHUB_API_URL": {
+    "default": "https://api.github.com",
+    "example": "https://api.github.com",
+    "description": "URL base da API HTTP do GitHub usada pelo Orchestrator e pelo publicador do Runner para polling, comentários e publicação. Alterada em testes para um stub local."
+  },
+  "FACTORY_GITHUB_POLL_MS": {
+    "default": "0 (polling periódico desligado)",
+    "example": "5000",
+    "description": "Intervalo em milissegundos do polling periódico do GitHub no Orchestrator. Somente valores positivos ativam o timer; zero ou ausente desliga o polling de fundo e mantém o comando github poll sob demanda."
+  },
+  "FACTORY_GITHUB_TOKEN": {
+    "default": null,
+    "example": "github_pat_...",
+    "description": "Token de acesso à API do GitHub usado pelo Orchestrator e pelo Runner em polling, comentários, revisão e Publicação de código. Permanece apenas no ambiente, entra em cabeçalhos HTTP e é redigido de eventos, artefatos, logs e corpo do PR."
+  },
+  "FACTORY_HEARTBEAT_TTL_MS": {
+    "default": "15000",
+    "example": "15000",
+    "description": "Validade em milissegundos do heartbeat de um Runner no Orchestrator. Valor positivo; inválido usa 15000 ms. Heartbeat vencido torna o Runner ausente para seleção e reconciliação."
+  },
+  "FACTORY_INTEGRATIONS": {
+    "default": "definida pelo Runner por Run",
+    "example": "{\"socket\":\"/tmp/sf-run-x/gateway.sock\",\"tools\":[...]}",
+    "description": "Ferramentas que as Concessões dão ao Run, entregues ao servidor de integrações. Não é configuração do operador."
+  },
+  "FACTORY_INTEGRATIONS_COMMAND": {
+    "default": "o servidor deste repositório, no host",
+    "example": "factory-integrations",
+    "description": "Comando que inicia o servidor de integrações. Obrigatório com FACTORY_SANDBOX=docker, porque a imagem precisa trazê-lo; sem ele, o Run segue sem integrações. Lida pelo Runner."
+  },
+  "FACTORY_JEV_API_KEY": {
+    "default": null,
+    "example": "sua-chave-jev",
+    "description": "Credencial específica do provedor jev, tentada após a credencial genérica e antes da credencial alternativa do provedor. Lida pela configuração de @software-factory/decisions no Orchestrator."
+  },
+  "FACTORY_JEV_API_URL": {
+    "default": "https://api.jev.dev quando nenhuma URL é definida",
+    "example": "https://api.jev.dev",
+    "description": "URL base alternativa do provedor jev, tentada após a URL genérica e a URL base do provedor. Lida pela configuração de @software-factory/decisions no Orchestrator."
+  },
+  "FACTORY_JEV_BASE_URL": {
+    "default": "https://api.jev.dev quando nenhuma URL é definida",
+    "example": "https://api.jev.dev",
+    "description": "URL base específica do provedor jev, tentada após a URL genérica e antes da URL alternativa. Lida pela configuração de @software-factory/decisions no Orchestrator."
+  },
+  "FACTORY_JEV_DECISION_MODEL_API_KEY": {
+    "default": null,
+    "example": "sua-chave-jev",
+    "description": "Credencial alternativa específica do provedor jev, usada após a credencial específica principal. Lida pela configuração de @software-factory/decisions no Orchestrator."
+  },
+  "FACTORY_LOCK_PORT": {
+    "default": "4311",
+    "example": "4311",
+    "description": "Porta loopback em 127.0.0.1 usada pelo Runner como trava local de instância única. Lida pelo processo do Runner ao iniciar."
+  },
+  "FACTORY_OFFER_TTL_MS": {
+    "default": "10000",
+    "example": "10000",
+    "description": "Validade em milissegundos do lease de uma Oferta no Orchestrator. Valor positivo; inválido usa 10000 ms. Também define o intervalo máximo da varredura de expiração de Ofertas."
+  },
+  "FACTORY_OPENAI_API_KEY": {
+    "default": null,
+    "example": "sua-chave-openai",
+    "description": "Credencial alternativa específica do provedor openai-decisions, usada após a credencial genérica e a credencial primária do provedor. Lida pela configuração de @software-factory/decisions no Orchestrator."
+  },
+  "FACTORY_OPENAI_API_URL": {
+    "default": "https://api.openai.com/v1 quando nenhuma URL é definida",
+    "example": "https://api.openai.com/v1",
+    "description": "Terceira URL base alternativa do provedor openai-decisions, tentada após a URL genérica e as duas URLs anteriores. Lida pela configuração de @software-factory/decisions no Orchestrator."
+  },
+  "FACTORY_OPENAI_BASE_URL": {
+    "default": "https://api.openai.com/v1 quando nenhuma URL é definida",
+    "example": "https://api.openai.com/v1",
+    "description": "Segunda URL base alternativa do provedor openai-decisions, tentada após a URL genérica e antes da URL de API. Lida pela configuração de @software-factory/decisions no Orchestrator."
+  },
+  "FACTORY_OPENAI_DECISIONS_API_KEY": {
+    "default": null,
+    "example": "sua-chave-openai",
+    "description": "Credencial primária específica do provedor openai-decisions. Lida pela configuração de @software-factory/decisions no Orchestrator e tratada como segredo."
+  },
+  "FACTORY_OPENAI_DECISIONS_BASE_URL": {
+    "default": "https://api.openai.com/v1 quando nenhuma URL é definida",
+    "example": "https://api.openai.com/v1",
+    "description": "URL base primária específica do provedor openai-decisions, tentada antes das URLs alternativas. Lida pela configuração de @software-factory/decisions no Orchestrator."
+  },
+  "FACTORY_CONTEXT_BUDGET_TOKENS": {
+    "default": "24000",
+    "example": "40000",
+    "description": "Tokens estimados que o Runner pode enviar ao Harness em uma tentativa. Lido pelo Runner ao iniciar."
+  },
+  "FACTORY_OPENCODE_TIMEOUT_MS": {
+    "default": "600000",
+    "example": "600000",
+    "description": "Timeout em milissegundos do processo opencode executado pelo Runner para cada tentativa do Harness. Lido pelo Runner ao iniciar o processo do Run."
+  },
+  "FACTORY_ORCHESTRATOR_URL": {
+    "default": "http://127.0.0.1:4310",
+    "example": "http://127.0.0.1:4310",
+    "description": "URL base do Orchestrator usada pela CLI, pelo Runner, pela Superfície MCP e pelos links de inspeção gerados pelo próprio Orchestrator. A API e o MCP não autenticam usuários locais; o MCP recusa URL fora do loopback. Mantenha o endereço em loopback e use host e projeto confiáveis."
+  },
+  "FACTORY_PILOT_LOCK_PORT": {
+    "default": "FACTORY_PILOT_PORT + 1",
+    "example": "14311",
+    "description": "Primeira porta de trava dos Runners do piloto; cada grupo soma 200. Usada apenas por apps/runner/src/pilot.ts; não é configuração de produção. Lida no ambiente montado pelo piloto."
+  },
+  "FACTORY_PILOT_MAILPIT": {
+    "default": null,
+    "example": "/usr/local/bin/mailpit",
+    "description": "Binário do Mailpit para o grupo opcional vault do piloto."
+  },
+  "FACTORY_PILOT_PORT": {
+    "default": "14310",
+    "example": "14310",
+    "description": "Primeira porta loopback do Orchestrator do piloto; cada grupo soma 200. Usada apenas por apps/runner/src/pilot.ts; não é configuração de produção. Lida no ambiente montado pelo piloto."
+  },
+  "FACTORY_POLL_MS": {
+    "default": "2000",
+    "example": "2000",
+    "description": "Intervalo em milissegundos entre ciclos do loop principal do Runner e piso de 1000 ms para o cache do catálogo de inventário. Lido pelo Runner."
+  },
+  "FACTORY_PROGRESS_INTERVAL_MS": {
+    "default": "1000",
+    "example": "1000",
+    "description": "Intervalo mínimo em milissegundos entre relatos de progresso do Runner que renovam Reservas de capacidade e reservas de recursos compartilhados. Valor não negativo; inválido usa 1000 ms."
+  },
+  "FACTORY_PROVISION_RUN_DATABASE": {
+    "default": "0 (desligado)",
+    "example": "0",
+    "description": "Quando definido como 1 ou true, o Runner contrata um banco PostgreSQL temporário por Run pelo adapter local, registra no manifesto e inclui o banco no ambiente do Harness. Qualquer outro valor mantém o provisionamento desligado."
+  },
+  "FACTORY_PSQL": {
+    "default": "psql",
+    "example": "psql",
+    "description": "Nome ou caminho do executável psql usado pelo adapter PostgreSQL local do Runner. Lido ao criar o adapter e na sondagem de conexão."
+  },
+  "FACTORY_RATCHET_TICK_MS": {
+    "default": "30000",
+    "example": "30000",
+    "description": "Intervalo em milissegundos do tick periódico do relógio da Task Ratchet no Orchestrator. Valor positivo com piso de 50 ms; inválido usa 30000 ms."
+  },
+  "FACTORY_RECONCILE_MS": {
+    "default": "30000",
+    "example": "30000",
+    "description": "Intervalo em milissegundos da reconciliação periódica do Orchestrator, incluindo Ofertas, Reservas, manifestos e acompanhamento da Base do projeto. Valor positivo com piso de 50 ms; inválido usa 30000 ms."
+  },
+  "FACTORY_RETENTION_INTERVAL_MS": {
+    "default": "o valor de FACTORY_CLEANUP_INTERVAL_MS",
+    "example": "60000",
+    "description": "Intervalo em milissegundos da varredura de Retenção de cópias e áreas de recuperação no Runner. Valor positivo; inválido usa o intervalo de Limpeza. No Orchestrator, a limpeza por retenção segue FACTORY_RECONCILE_MS."
+  },
+  "FACTORY_REVIEW_PUBLICATION_STALE_MS": {
+    "default": "60000",
+    "example": "60000",
+    "description": "Tempo em milissegundos após o qual uma tentativa de publicação de comentário de Revisão automatizada é considerada obsoleta pelo Orchestrator. Valor não negativo; inválido usa 60000 ms."
+  },
+  "FACTORY_RUNNER_HOST": {
+    "default": "nome do host do sistema",
+    "example": "meu-host",
+    "description": "Host do Runner registrado no Orchestrator e usado no escopo de recursos compartilhados por host. Lido pelo Runner no cadastro."
+  },
+  "FACTORY_RUNNER_ID": {
+    "default": "nome do host normalizado + -local",
+    "example": "seu-host-local",
+    "description": "Identificador estável do Runner no Orchestrator. Lido pelo Runner no cadastro e usado em heartbeat, Ofertas e Reservas."
+  },
+  "FACTORY_RUNNER_KIND": {
+    "default": "personal",
+    "example": "personal",
+    "description": "Tipo do Runner registrado: personal, dedicated ou temporary. Lido e validado pelo Runner no cadastro."
+  },
+  "FACTORY_RUNNER_MARGINS": {
+    "default": "{} (margens padrão da política de capacidade)",
+    "example": "{\"maxConcurrentRuns\":1}",
+    "description": "Objeto JSON com margens e limites de capacidade do Runner, sobreposto aos padrões da política. JSON inválido encerra o Runner com erro; lido no cadastro."
+  },
+  "FACTORY_RUNNER_NAME": {
+    "default": "nome do host + local",
+    "example": "Seu host local",
+    "description": "Nome de exibição do Runner no cadastro e nas listagens. Lido pelo Runner."
+  },
+  "FACTORY_RUNNER_PROFILE": {
+    "default": "local",
+    "example": "local",
+    "description": "Perfil do Runner usado pela política de seleção de Runner no Orchestrator. Lido pelo Runner no cadastro."
+  },
+  "FACTORY_RUNNER_TASKS": {
+    "default": "todos os tipos de Task",
+    "example": "explore,implement",
+    "description": "Lista separada por vírgulas das Tasks aceitas pelo Runner; valores inválidos são rejeitados no cadastro. Lida pelo Runner."
+  },
+  "FACTORY_RUNNER_UNMEASURED_SIGNALS": {
+    "default": null,
+    "example": "disk,network",
+    "description": "Lista separada por vírgulas de sinais declarados como não medidos pelo Runner. Lida e validada no cadastro para limitar a avaliação de capacidade."
+  },
+  "FACTORY_RUNNER_WORKSPACE_ROOT": {
+    "default": null,
+    "example": "/caminho/do/runtime",
+    "description": "Aparece apenas nos ambientes montados pelos roteiros de piloto (apps/runner/src/pilot-*.ts); o Runner de produção não lê esta variável e usa FACTORY_WORKSPACE_ROOT como raiz de workspace."
+  },
+  "FACTORY_RUN_CACHE_DIR": {
+    "default": null,
+    "example": "/.../runs/RUN_ID/cache",
+    "description": "Diretório de cache do Run injetado pelo Runner no ambiente do processo do Harness (também exportado como XDG_CACHE_HOME). Não é configuração do operador."
+  },
+  "FACTORY_RUN_CONTEXT_MAX_BYTES": {
+    "default": "65536",
+    "example": "65536",
+    "description": "Tamanho máximo em bytes do pacote de Contexto por Run montado pelo Orchestrator. Inteiro positivo; valor inválido gera erro de contexto."
+  },
+  "FACTORY_RUN_DATABASE": {
+    "default": null,
+    "example": "sf_run_...",
+    "description": "Nome do banco PostgreSQL temporário do Run injetado pelo Runner no ambiente do Harness somente quando o provisionamento de banco por Run está ativado. Não é configuração do operador."
+  },
+  "FACTORY_RUN_ID": {
+    "default": null,
+    "example": "3f1d2c9a-7b4e-4c1a-9f10-2a6b8c7d1e2f",
+    "description": "Identificador do Run injetado pelo Runner no ambiente do processo do Harness. Não é configuração do operador."
+  },
+  "FACTORY_RUN_ROOT": {
+    "default": null,
+    "example": "/.../runs/RUN_ID",
+    "description": "Caminho absoluto da raiz de runtime do Run injetado pelo Runner no ambiente do Harness. Não é configuração do operador."
+  },
+  "FACTORY_RUN_TMP_DIR": {
+    "default": null,
+    "example": "/.../runs/RUN_ID/tmp",
+    "description": "Diretório temporário do Run injetado pelo Runner no ambiente do Harness. O TMPDIR do processo é outro diretório, dentro do cache regenerável do Run. Não é configuração do operador."
+  },
+  "FACTORY_SANDBOX": {
+    "default": "native",
+    "example": "docker",
+    "description": "Onde o Runner executa o Harness e os comandos de verificação: native, no host, ou docker, em um contêiner descartável por comando. Lida pelo Runner."
+  },
+  "FACTORY_SANDBOX_AUTH_FILE": {
+    "default": "~/.local/share/opencode/auth.json",
+    "example": "/caminho/auth.json",
+    "description": "Credencial do provedor de modelo, montada em leitura só para o Harness. Lida pelo Runner."
+  },
+  "FACTORY_SANDBOX_ENV": {
+    "default": null,
+    "example": "OPENAI_API_KEY",
+    "description": "Nomes de variáveis do Runner, separados por vírgulas, que o Harness recebe no Sandbox. Os valores não aparecem nos argumentos do Docker. A verificação recebe só os que não são credenciais. Lida pelo Runner."
+  },
+  "FACTORY_SANDBOX_IMAGE": {
+    "default": null,
+    "example": "software-factory-sandbox",
+    "description": "Imagem já presente na máquina. O Runner nunca a baixa e fixa a identidade dela ao iniciar. Lida pelo Runner."
+  },
+  "FACTORY_SANDBOX_NETWORK": {
+    "default": "bridge",
+    "example": "factory-restrita",
+    "description": "Rede do Docker usada pelo Sandbox. host é recusada. Lida pelo Runner."
+  },
+  "FACTORY_SANDBOX_STORE": {
+    "default": "sem cache compartilhado",
+    "example": "/srv/factory-store",
+    "description": "Diretório absoluto com o cache de pacotes, visto em /factory/store. Cada Run guarda as próprias mudanças à parte. Lida pelo Runner."
+  },
+  "FACTORY_TAILSCALE_OPERATORS": {
+    "default": null,
+    "example": "alice@example.com",
+    "description": "Logins aceitos do cabeçalho Tailscale-User-Login. Exige escuta em loopback e torna a autenticação obrigatória."
+  },
+  "FACTORY_TEST_DATABASE_URL": {
+    "default": "o valor de FACTORY_DATABASE_URL ou postgres:///postgres?host=/tmp",
+    "example": "postgres:///software_factory_test?host=/tmp",
+    "description": "Conexão PostgreSQL usada apenas pelos testes de @software-factory/store. Não é configuração de produção."
+  },
+  "FACTORY_TTL_BROWSER_SECONDS": {
+    "default": "86400",
+    "example": "86400",
+    "description": "TTL em segundos de recursos do tipo browser no Runner. Número não negativo; a Expiração apenas torna o recurso elegível para Limpeza com as provas exigidas."
+  },
+  "FACTORY_TTL_CACHE_SECONDS": {
+    "default": "604800",
+    "example": "604800",
+    "description": "TTL em segundos de recursos do tipo cache no Runner. Número não negativo; a Expiração apenas torna o recurso elegível para Limpeza com as provas exigidas."
+  },
+  "FACTORY_TTL_DATABASE_SECONDS": {
+    "default": "86400",
+    "example": "86400",
+    "description": "TTL em segundos de recursos do tipo database no Runner. Número não negativo; a Expiração apenas torna o recurso elegível para Limpeza com as provas exigidas."
+  },
+  "FACTORY_TTL_LOCAL_SERVICE_SECONDS": {
+    "default": "86400",
+    "example": "86400",
+    "description": "TTL em segundos de recursos do tipo local-service no Runner. Número não negativo; a Expiração apenas torna o recurso elegível para Limpeza com as provas exigidas."
+  },
+  "FACTORY_TTL_PROCESS_SECONDS": {
+    "default": "3600",
+    "example": "3600",
+    "description": "TTL em segundos de recursos do tipo process no Runner. Número não negativo; a Expiração apenas torna o recurso elegível para Limpeza com as provas exigidas."
+  },
+  "FACTORY_TTL_TEMP_DIR_SECONDS": {
+    "default": "86400",
+    "example": "86400",
+    "description": "TTL em segundos de recursos do tipo temp-dir no Runner. Número não negativo; a Expiração apenas torna o recurso elegível para Limpeza com as provas exigidas."
+  },
+  "FACTORY_TTL_WORKTREE_SECONDS": {
+    "default": "86400",
+    "example": "86400",
+    "description": "TTL em segundos de recursos do tipo worktree no Runner. Número não negativo; a Expiração apenas torna o recurso elegível para Limpeza com as provas exigidas."
+  },
+  "FACTORY_VAULT_KEY_FILE": {
+    "default": null,
+    "example": "/etc/software-factory/vault-keys",
+    "description": "Arquivo com a chave mestra, lido só pelo Broker. Ele recusa iniciar se outro usuário puder ler o arquivo. A primeira linha é a chave atual; as outras abrem valores antigos até sf vault rekey."
+  },
+  "FACTORY_VAULT_SOCKET": {
+    "default": null,
+    "example": "/run/software-factory/vault.sock",
+    "description": "Socket local do Broker. O Broker o cria e o Orchestrator o usa."
+  },
+  "FACTORY_VERIFICATION_TIMEOUT_MS": {
+    "default": "60000",
+    "example": "60000",
+    "description": "Timeout em milissegundos das verificações determinísticas executadas pelo Runner no Contrato de entrega de código e nas validações vinculadas. Lido pelo Runner."
+  },
+  "FACTORY_VISUAL_CAPTURE_CONTRACT": {
+    "default": null,
+    "example": "/.../runs/RUN_ID/visual-capture-contract.json",
+    "description": "Caminho do Contrato de captura do Run, injetado pelo Runner no ambiente do Harness. Não é configuração do operador."
+  },
+  "FACTORY_VISUAL_EVIDENCE_DIR": {
+    "default": null,
+    "example": "/.../runs/RUN_ID/visual-evidence",
+    "description": "Diretório autorizado, fora da worktree, onde o Harness grava as imagens e o manifesto de capturas. Não é configuração do operador."
+  },
+  "FACTORY_WORKSPACE_ROOT": {
+    "default": "~/.software-factory/runtime",
+    "example": "/caminho/absoluto/para/software-factory-runtime",
+    "description": "Raiz de runtime do Runner, fora do checkout principal do projeto, onde ficam runs, worktrees, cópias de contexto e recuperação. O Runner cria o diretório ao iniciar; lido pelo Runner."
+  }
+}

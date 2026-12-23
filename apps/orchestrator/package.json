@@ -1,0 +1,20 @@
+{
+  "name": "@software-factory/orchestrator",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@software-factory/access": "workspace:*",
+    "@software-factory/core": "workspace:*",
+    "@software-factory/decisions": "workspace:*",
+    "@software-factory/github": "workspace:*",
+    "@software-factory/integrations": "workspace:*",
+    "@software-factory/store": "workspace:*",
+    "@software-factory/vault": "workspace:*"
+  },
+  "devDependencies": {
+    "@software-factory/vault-broker": "workspace:*"
+  }
+}

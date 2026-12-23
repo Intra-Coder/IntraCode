@@ -1,0 +1,25 @@
+name: Release Gate
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The pilot restores and pushes real history, which a shallow clone lacks.
+          fetch-depth: 0
+      - uses: ./.github/actions/setup
+      - uses: ./.github/actions/postgres
+      - run: git config --global user.name ci && git config --global user.email ci@example.invalid
+      - run: bun run check
+      - run: bun run test:pilot
+      - run: bun audit --audit-level=high

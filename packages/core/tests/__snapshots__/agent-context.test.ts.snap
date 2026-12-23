@@ -1,0 +1,13 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`agent profiles each version keeps its content 1`] = `
+[
+  "architect@1+6052e7e5ef06",
+  "implementer@1+c2d7ef5be1d6",
+  "reviewer@1+9c6a8fb94f0a",
+  "qa@1+09be4a7024e6",
+  "researcher@1+21580145f51c",
+  "tester@1+19a75b255c1f",
+  "dispatcher@2+c56a78daacdf",
+]
+`;

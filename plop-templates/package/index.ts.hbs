@@ -1,0 +1,8 @@
+// Public interface of @software-factory/{{dashCase name}}.
+// Implementation lives in ./lib and is private to this package.
+
+import { normalizeInput } from "./lib/impl";
+
+export function run{{pascalCase name}}(input: string): string {
+  return normalizeInput(input);
+}

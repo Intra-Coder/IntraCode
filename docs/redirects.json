@@ -1,0 +1,19 @@
+{
+  "pages": {},
+  "anchors": {
+    "GLOSSARY.md#software-factory": "GLOSSARY.md#intracode",
+    "PRD.md#software-factory--product-requirements-document": "PRD.md#intracode--product-requirements-document",
+    "README.md#comandos": "docs/reference/index.md#comandos",
+    "README.md#limites-desta-fatia": "docs/learn/overview.md#limites-desta-fatia",
+    "README.md#orçamento-cotas-uso-estimativas-seleção-e-fallback": "docs/learn/cost-and-metrics.md#orcamento",
+    "README.md#piloto-local-de-leitura-e-entrega-de-código": "docs/learn/overview.md#piloto-local-de-leitura-e-entrega-de-código",
+    "README.md#software-factory": "README.md#intracode",
+    "README.md#subir-localmente": "docs/quick-starts/local.md#subir-localmente",
+    "docs/adr/0099-variaveis-do-projeto-e-configuracoes.md#configurações-da-factory": "docs/adr/0099-variaveis-do-projeto-e-configuracoes.md#configurações-da-intracode",
+    "docs/adr/0099-variaveis-do-projeto-e-configuracoes.md#variáveis-do-projeto-contas-de-teste-e-configurações-da-factory": "docs/adr/0099-variaveis-do-projeto-e-configuracoes.md#variáveis-do-projeto-contas-de-teste-e-configurações-da-intracode",
+    "docs/guides/instalar-e-atualizar.md#usar-a-factory-no-próprio-repositório": "docs/guides/instalar-e-atualizar.md#usar-a-intracode-no-próprio-repositório",
+    "docs/guides/preencher-variaveis-e-configuracoes.md#4-ajuste-a-factory": "docs/guides/preencher-variaveis-e-configuracoes.md#4-ajuste-a-intracode",
+    "docs/learn/dispatcher.md#conversar-com-a-factory": "docs/learn/dispatcher.md#conversar-com-a-intracode",
+    "docs/learn/overview.md#software-factory": "docs/learn/overview.md#intracode"
+  }
+}

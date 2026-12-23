@@ -1,0 +1,11 @@
+{
+  "name": "@software-factory/browse-server",
+  "version": "0.1.0",
+  "type": "module",
+  "dependencies": {
+    "@software-factory/browse": "workspace:*",
+    "@software-factory/core": "workspace:*",
+    "@software-factory/tool-server": "workspace:*",
+    "@software-factory/vault": "workspace:*"
+  }
+}

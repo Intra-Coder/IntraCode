@@ -1,0 +1,40 @@
+name: Mudança
+description: Um resultado novo ou diferente, com critérios que dá para verificar.
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: Uma Issue é um Recorte, pequeno o bastante para um único Run. Se os critérios pedem entregas separadas, abra uma Issue para cada.
+  - type: textarea
+    id: goal
+    attributes:
+      label: Objetivo
+      description: Quem precisa, o que consegue fazer no fim e por que isso importa. Use os termos do GLOSSARY.md.
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Critérios de aceite
+      description: Cada critério é um resultado observável na tela, na API ou na CLI. Outra pessoa deve conseguir dizer se foi cumprido sem ler o código.
+      placeholder: |
+        - [ ] Ao ..., a pessoa vê ...
+        - [ ] `GET /api/...` responde ...
+    validations:
+      required: true
+  - type: textarea
+    id: rules
+    attributes:
+      label: Regras e limites
+      description: Decisões já tomadas, ADRs que se aplicam e o que não pode mudar.
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Fora do escopo
+      description: O que parece fazer parte, mas fica para outra Issue.
+  - type: textarea
+    id: blockers
+    attributes:
+      label: Bloqueios
+      description: Uma linha neste formato, que a IntraCode lê. Deixe vazio se não houver.
+      placeholder: "Blocked by: #12, #34"

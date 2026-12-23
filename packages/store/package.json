@@ -1,0 +1,14 @@
+{
+  "name": "@software-factory/store",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": "./index.ts",
+  "dependencies": {
+    "@software-factory/core": "workspace:*",
+    "@software-factory/github": "workspace:*",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/pg": "8.23.1"
+  }
+}

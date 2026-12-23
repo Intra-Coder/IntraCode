@@ -1,0 +1,10 @@
+{
+  "name": "@software-factory/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "dependencies": {
+    "@software-factory/access": "workspace:*",
+    "@software-factory/core": "workspace:*",
+    "@software-factory/vault": "workspace:*"
+  }
+}

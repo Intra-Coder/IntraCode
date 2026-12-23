@@ -1,0 +1,62 @@
+# PostgreSQL and the Orchestrator on one Linux host. The Runner is installed
+# natively, because it manages worktrees, processes and sandboxes itself.
+# Guide: docs/guides/instalar-e-atualizar.md
+name: software-factory
+
+services:
+  database:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: factory
+      POSTGRES_DB: software_factory
+      POSTGRES_PASSWORD: ${FACTORY_DB_PASSWORD:?set it in deploy/.env}
+    ports:
+      - "127.0.0.1:${FACTORY_DB_PORT:-5433}:5432"
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U factory -d software_factory"]
+      interval: 5s
+      retries: 12
+
+  orchestrator:
+    image: software-factory-orchestrator:${FACTORY_COMMIT:-local}
+    build:
+      context: ..
+      dockerfile: deploy/orchestrator/Dockerfile
+      args:
+        FACTORY_COMMIT: ${FACTORY_COMMIT:-}
+    init: true
+    restart: unless-stopped
+    # The Orchestrator only listens on loopback or on the Tailscale address,
+    # so it needs the interfaces of the host. Nothing is published.
+    network_mode: host
+    # The owner of the repositories: Git refuses the checkouts of others.
+    user: "${FACTORY_UID:-1000}:${FACTORY_GID:-1000}"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on:
+      database:
+        condition: service_healthy
+    environment:
+      FACTORY_DATABASE_URL: postgres://factory:${FACTORY_DB_PASSWORD}@127.0.0.1:${FACTORY_DB_PORT:-5433}/software_factory
+      PORT: ${PORT:-4310}
+      FACTORY_BIND_HOST: ${FACTORY_BIND_HOST:-127.0.0.1}
+      FACTORY_ALLOWED_HOSTS: ${FACTORY_ALLOWED_HOSTS:-}
+      FACTORY_GITHUB_TOKEN: ${FACTORY_GITHUB_TOKEN:-}
+    volumes:
+      # Same path inside and outside: projects record where they are.
+      - ${FACTORY_REPOSITORIES:?absolute directory of the projects' checkouts}:${FACTORY_REPOSITORIES}
+    healthcheck:
+      test:
+        - CMD
+        - bun
+        - -e
+        - 'const { FACTORY_BIND_HOST: host, PORT: port } = process.env; process.exit((await fetch(`http://$${host}:$${port}/health`)).ok ? 0 : 1)'
+      interval: 10s
+      retries: 6
+      start_period: 20s
+
+volumes:
+  database:

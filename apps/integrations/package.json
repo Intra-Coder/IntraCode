@@ -1,0 +1,8 @@
+{
+  "name": "@software-factory/integrations-server",
+  "version": "0.1.0",
+  "type": "module",
+  "dependencies": {
+    "@software-factory/tool-server": "workspace:*"
+  }
+}

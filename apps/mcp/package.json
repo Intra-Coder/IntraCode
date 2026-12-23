@@ -1,0 +1,14 @@
+{
+  "name": "@software-factory/mcp",
+  "version": "0.1.0",
+  "type": "module",
+  "dependencies": {
+    "@software-factory/access": "workspace:*",
+    "@software-factory/core": "workspace:*",
+    "@software-factory/tool-server": "workspace:*"
+  },
+  "devDependencies": {
+    "@software-factory/orchestrator": "workspace:*",
+    "@software-factory/store": "workspace:*"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "@software-factory/vault-broker",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/broker.ts"
+  },
+  "dependencies": {
+    "@software-factory/integrations": "workspace:*",
+    "@software-factory/vault": "workspace:*"
+  }
+}

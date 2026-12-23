@@ -1,0 +1,39 @@
+name: Defeito
+description: Algo não faz o que a documentação ou a tela promete.
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: Esta Issue é pública. Retire chaves, tokens, e-mails e nomes de projetos privados dos logs e das imagens.
+  - type: textarea
+    id: result
+    attributes:
+      label: O que acontece
+      description: O resultado observado, com a mensagem de erro exata.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: O que deveria acontecer
+      description: O resultado esperado e onde ele está prometido (página da documentação, tela ou comando).
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Como repetir
+      description: O menor caminho, a partir de uma instalação limpa, que mostra o defeito.
+      placeholder: |
+        1. bun run sf -- ...
+        2. Abrir ...
+        3. Ver ...
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Ambiente
+      description: Commit ou versão, sistema operacional, versões do Bun e do PostgreSQL e, no painel, o navegador.
+    validations:
+      required: true
