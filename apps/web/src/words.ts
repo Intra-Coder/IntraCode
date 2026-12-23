@@ -111,6 +111,10 @@ const REFUSALS: [RegExp, string][] = [
     "Esta entrega ainda não tem uma revisão concluída.",
   ],
   [/no GitHub repository/i, "Este projeto não tem um repositório do GitHub."],
+  [
+    /only permits dev/i,
+    "Os trabalhos só podem partir do ramo dev. Troque o ramo em Projetos.",
+  ],
   [/insufficient autonomy/i, "A autonomia do projeto não permite isto."],
   [/confirmation (is )?required/i, "Falta a sua confirmação."],
   [/implementation.*paus/i, "Novas construções estão pausadas neste projeto."],

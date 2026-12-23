@@ -11,7 +11,7 @@ Este caminho roda do checkout, para desenvolver. Para uso contínuo, siga [Insta
 Pré-requisitos:
 
 - Bun 1.4, Git, `lsof`, PostgreSQL 18 local e OpenCode 2 autenticado.
-- Um repositório consumidor com a branch base `dev` publicada em `origin`. Confirme com `git rev-parse refs/remotes/origin/dev` no consumidor.
+- Um repositório consumidor com a branch base `dev` publicada em `origin`. Qualquer outra base é recusada. Confirme com `git rev-parse refs/remotes/origin/dev` no consumidor.
 - As portas `4310` e `4311` livres.
 
 O [Orchestrator](../learn/overview.md#orchestrator) persiste [Runs](../learn/overview.md#run) no PostgreSQL. O [Runner](../learn/overview.md#runner) executa cada [Task](../learn/overview.md#task) no [Harness](../learn/overview.md#harness) OpenCode. Neste caminho tudo fica em loopback e sem autenticação: use um host e um projeto confiáveis. Para acessar de outra máquina, veja [expor na Tailnet](../guides/expor-na-tailnet.md).

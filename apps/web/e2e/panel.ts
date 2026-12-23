@@ -547,6 +547,24 @@ const journeys: Record<string, () => Promise<void>> = {
     await shot(page, "qa-pessoa");
   },
 
+  async "a new project, kept as suggested, takes its first request"() {
+    const page = await enter("projects");
+    await page.getByRole("button", { name: "Novo projeto" }).click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByLabel("Nome").fill("Cafeteria");
+    await dialog.getByLabel("Pasta nas máquinas").fill("/srv/cafeteria");
+    await dialog
+      .getByLabel("Endereço do Git")
+      .fill("https://github.com/acme/cafeteria");
+    await dialog.getByLabel("Modelos permitidos").fill("p/m#low");
+    await dialog.getByRole("button", { name: "Salvar" }).click();
+    await page.getByText("Projeto criado.").waitFor();
+    await page.goto(`${factory.url}/#/ask`);
+    await page.getByLabel("O pedido").fill("Descreva o repositório.");
+    await page.getByRole("button", { name: "Pedir", exact: true }).click();
+    await page.getByText("Pedido recebido.").waitFor();
+  },
+
   async "search and keyboard reach any screen"() {
     const page = await enter("overview");
     await page.keyboard.press("Control+k");
